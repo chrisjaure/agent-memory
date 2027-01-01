@@ -6,7 +6,7 @@
 - https://knlb.dev/essays/surrender -- 
 - https://www.youtube.com/watch?v=bU5gDVyu_28 -- classifies software as disposable vs durable. we can either make software more disposable or make writing durable software easier
 - https://maevyn.codes/decoherence -- what happens to codebases over time without architectural guidance 
-- https://hatchery.build/blog/the-bitter-lesson-for-agent-memory -- simpler memory systems perform better, e.g. if an agent can search it's past chats
+- https://hatchery.build/blog/the-bitter-lesson-for-agent-memory -- simpler memory systems perform better, e.g. if an agent can search its past chats
 - https://www.anthropic.com/research/multi-agent-governance -- interesting agent failure modes when coordinating with other agents
 - https://blog.cloudflare.com/engineering-standards-enforcement -- context engineering 
 - https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb -- remove AI slop from UIs
