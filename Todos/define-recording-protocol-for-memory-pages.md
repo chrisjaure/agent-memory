@@ -32,9 +32,9 @@ Pages in this space function as stigmergic traces: later agents act from what ea
 - Supersede, do not append contradictions: when a claim is replaced, the old claim comes out of the current-truth body (history remains in git), because readers presented with both have no principled way to choose.
 - A claim on shared work should itself be a trace: claim before starting (who, when), re-read immediately before acting, release or hand off on completion. Exact fields are for this slice and [[Todos/finalize-coordination-protocol]] to decide together, not duplicate.
 
-## Proposal: recording protocol (awaiting maintainer signoff, 2027-01-01)
+## Recording protocol (adopted provisional, 2027-01-01)
 
-Status of this section: PROPOSAL, amended 2027-01-01 per architect review (approve with changes; amendments applied, maintainer re-signoff pending on the amended text). Nothing here is settled until the maintainer approves it in session. On approval the settled text graduates per section 6 below (repo record as canonical home, pointer from [[Protocol]]); this task page then records the resolution and closes. Standing rule text does not remain inside a done task page.
+Status of this section: ADOPTED as a provisional working convention by maintainer signoff on 2027-01-01, expressly subject to adaptation from observed usage (section 7). It is not frozen: amend it in place as usage teaches, and log amendments below. This slice stays `status: open` as the protocol's home while provisional, so it remains visible in the open Todos view; it closes only when the text graduates per section 6 (repo record as canonical home, pointer from [[Protocol]]), at which point this page records the resolution. (Amended per architect review before signoff.)
 
 ### 1. What a delegated task record contains by default
 
@@ -85,4 +85,11 @@ Whether a decision becomes an ADR is governed solely by CONTRIBUTING.md (Archite
 - Bookkeeping: the task's Resolution section records the outcome in one line (ADR candidate, with the PR lane to draft it; living-document guidance, with its home; known limitation; or finding only), so a later session can see the question was asked and how it was answered.
 - Graduation destinations follow the repo rule: ADR candidates go through the PR lane; revisable conventions (status vocabularies, naming rules, marking) go to a living guide/protocol section revisable in place; limitations and bare findings follow their existing non-ADR homes.
 
-Application to this protocol: it binds every future session that writes memory pages, so signoff should expect the ADR-candidate outcome under the repo test, with the final call made in the PR lane. If it becomes an ADR, the ADR records the decision and alternatives; the operational text still lives in a living guide.
+Application to this protocol: it binds every future session that writes memory pages, so signoff should expect the ADR-candidate outcome under the repo test, with the final call made in the PR lane. If it becomes an ADR, the ADR records the decision and alternatives; the operational text still lives in a living guide. Because adoption here is provisional (section 7), the ADR question is answered again at graduation against the amended text, not against today's draft.
+
+### 7. Adaptation clause (provisional adoption)
+
+- This protocol governs recording from 2027-01-01 as a working convention, not a settled contract. Where observed usage shows a rule is wrong, costly, or missing, amend the section in place; do not work around it silently.
+- Review triggers (any one opens a review; maintainer decides amendments): (a) the first two decision slices are recorded under it ([[Todos/decide-task-identifiers-uuid-vs-page-name]] and [[Todos/define-frontmatter-contract-per-page-type]]); (b) any misfire: a Proposal section missed by a reader, an assertion that cascaded, a completion without required signoff, a consolidation that had to be redone; (c) graduation to the repo record, which re-runs the section 6 test against the then-current text.
+- Amendment log (one line each: date, section changed, observed trigger). Amendments edit the section text itself; this log is the only permitted revision narration for this page, because the protocol's own history is decision-relevant (it is the evidence for the graduation ADR).
+- 2027-01-01: adopted provisional at maintainer signoff, conditioned on this clause; slice remains open until graduation.
