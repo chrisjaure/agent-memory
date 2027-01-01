@@ -2,8 +2,9 @@
 tags:
   - todo
 title: "Research upstream prior art for rigor"
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 parent: "[[Todos/memory-rigor]]"
 ---
 
@@ -141,5 +142,13 @@ Evidence, graded:
 - Mixed/negative: SILO-BENCH (ACL 2026, 1,620 experiments): a shared filesystem protocol had the lowest mean success (19.0% vs 23.2% direct P2P), a "communication-reasoning gap." Geng and Neubig (arXiv:2603.21489): shared-workspace soft isolation lost to isolated worktrees on PaperBench. Explicit swarm-stigmergy LLM systems (pressure-field, SwarmWorld, NatureSwarm, SwarmSys) are simulations/toy domains/small models; StigmergyRouter's authors call the pure mechanism "not a production candidate."
 - Robotics: lab demonstrations only (up to a few hundred Kilobots in prepared arenas); no production or field deployments found.
 - Failure modes are the best-documented part: stale traces never expire on their own (ledger-state stigmergy, arXiv:2604.03997; governed shared memory, arXiv:2606.24535 on contradiction persistence without supersession semantics and provenance collapse), trace pollution/amplification, agents not re-reading unsolicited state, unbounded prose raising read cost (Agent Board, arXiv:2611.04100, which also expires done tasks one day after last post and bounds self-wake). Decay evidence is weak (pressure-field decay ablation p=0.35, not significant).
+
+## Resolution (2027-01-01)
+
+Findings above cover the three scoped source shelves: SilverBullet-ecosystem implementations, this workspace's own record (ADR-0023/0024, TODO.md history), and external agent-memory/delegation techniques including the maintainer-added Hatchery and Anthropic governance resources and the stigmergy pass. The notes-space access gap was closed by direct root inspection (conventions recorded above; no agent-specific conventions exist there to borrow). Closed because remaining gaps are decision-slice work:
+
+- Library/Agent Messaging companion details beyond the Threads post's pointer: belongs to [[Todos/decide-adopting-threads-pattern]] if adoption becomes live.
+- Community evidence remains small-sample (individual setup reports, no consensus claimed); the decision slices cite findings at that weight.
+- Industry evidence is preprint/simulation-heavy in places (flagged per source above); treated as directional, with adoption decisions resting on mechanisms verified in this space.
 
 Verdict and adoption posture for this space (consideration, not decision): evidence supports stigmergy as the durable trace layer, not as a sufficient coordination mechanism. This space already is one: agent/task status pages are marker traces, page bodies and this repo's commits are sematectonic traces, [[Board]] and [[Todos]] are derived views, and the space clone's git history is the append-only log. What incorporation adds is naming the requirements the evidence supports: curated current-truth pages over changelog bodies (supersession, not narration), provenance and freshness on traces (owner, updated, evidence links), an explicit claim convention before overlapping work, retirement/expiry rules so stale "active" traces stop stimulating action, bounded status-page growth, and direct notification (mention, inbox, or root relay) for blocking coordination because passive traces are demonstrably not noticed. Recorded as considerations on [[Todos/define-recording-protocol-for-memory-pages]] and [[Todos/define-memory-page-lifecycle]]; keying and claim ownership remain with [[Todos/finalize-coordination-protocol]].

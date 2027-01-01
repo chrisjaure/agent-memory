@@ -2,8 +2,9 @@
 tags:
   - todo
 title: "Research SilverBullet mechanisms for rigor"
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 parent: "[[Todos/memory-rigor]]"
 ---
 
@@ -91,3 +92,13 @@ Verified live in this space on 2027-01-01 via the memory MCP tools (help/read/se
 - Interactive rename commands (`Page: Rename` prompts etc.) in the editor UI: not exercised headlessly. The `navigator.moveByRename` syscall path is verified.
 - Quirk root cause and generality: reproduced for `parent`+ `resolved` on `todo` in this build; whether it affects other sparse-field pairs, other tags, or other projections (e.g. `group by` shapes; one group-by probe returned only the group keys) was not explored.
 - Scale limits (1000-row cap, reindex duration): from skill text only; this space is far below those limits so they could not be observed cheaply.
+
+## Resolution (2027-01-01)
+
+Findings above answer this slice's questions for this space's SilverBullet version, verified live where cheap. Closed because the remaining gaps are decision-slice work, not more mechanisms research:
+
+- Custom `tag.define` enforcement on our own tags: belongs to the conditional tag-schema follow-on under [[Todos/memory-rigor]], created only if [[Todos/define-frontmatter-contract-per-page-type]] and [[Todos/decide-tag-taxonomy-folder-vs-tag]] choose executable schemas.
+- End-to-end page template creation and reboot: same follow-on territory; templates are an encoding choice, not a mechanism unknown.
+- Mentions to unregistered names (e.g. `@root`): belongs to [[Todos/decide-adopting-threads-pattern]], where identity resolution is the decision.
+- SLIQ sparse-field quirk (parent+resolved): reproduced and query shapes recorded above; root cause/generality is a documented sharp edge for the decisions to design around (whole-object select or separate merged queries), not a blocker.
+- Interactive rename UI: headless syscall path verified; UI path is not on any decision's critical path.
