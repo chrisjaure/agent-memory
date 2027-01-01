@@ -1,0 +1,51 @@
+---
+tags:
+  - todo
+title: "Define memory-space rigor: IDs, tags, and frontmatter"
+status: open
+opened: 2027-01-01
+---
+
+# Define memory-space rigor: IDs, tags, and frontmatter
+
+The coordination surface is adopted (PR #66 merged 2027-01-01), but its page conventions are seeding-era convenience, not decided rigor. Settle them before more pages accumulate conventions by copy-paste. This page is deliberately the first task page created without a UUID `id`, pending decision 1 below. Scope boundary: [[Todos/finalize-coordination-protocol]] owns agent-page keying, Decisions-page graduation, and where pane-facing usage lives; this task owns identifiers, tags, frontmatter fields, naming, and page lifecycle mechanics. Coordinate overlaps (stale agent pages) there, do not duplicate them here.
+
+## 1. Identifiers: UUID `id` vs page name
+
+Current state: 11 of 14 task pages carry a UUID `id`; the 3 pre-UUID seeded tasks have none, so the field is already optional in practice. Nothing queries by `id` today (the [[Todos]] tables and [[Library/TodoChart]] select name/title/status/dates), yet citations still use UUIDs: the research probe page references its task as `todo: e8c53b30-...` in frontmatter, [[Todos/scheduling-primitive]] mentions `66a9f309-...` in prose, and repo documents cite short UUIDs (e.g. `996319e6` in five agent definitions; `e8c53b30` in `docs/personas.md`, `docs/malleability-slope.md`, `docs/architecture.md`). Repo-side citations cannot use wikilinks, and `docs/architecture.md` records that UUID citations resolve only while this server is up.
+
+Decide:
+
+- Drop `id` entirely: in-space references are wikilinks (`[[Todos/agent-effort-control]]`), repo references cite the page path as text. Verify what a page rename does to wikilinks in this space before relying on it.
+- Keep `id` only as an external citation key for repo documents, with a rule that in-space references always use wikilinks (replace the UUID-valued frontmatter/prose references above).
+- Keep both with distinct jobs, and state the jobs in [[Protocol]].
+
+Either way, enumerate the migration: existing `id` fields, repo short-UUID citations, `TODO.md` ("New tasks get a fresh UUID"), and the architecture known-limitation about resolving task identifiers.
+
+## 2. Tags: what earns a tag
+
+Current tags mostly duplicate the folder a page sits in, or exist exactly once: `todo` (14 pages, all under `Todos/`), `agent` (2, under `Agents/`), `decision` (1, under `Decisions/`), `research` (1, under `Research/`), plus singletons `board`, `protocol`, `todo-index`, `research-index`, `mcp-probe`. Meanwhile `index` and [[Library/TodoChart]] carry no tags at all, and `Library/Std/` holds 80 system pages outside the convention. So tagging is currently "tag what was seeded", not a taxonomy.
+
+Decide (and write as surface guidance in [[Protocol]]):
+
+- Folder vs tag as the type system: is `Todos/` the namespace and `todo` redundant, or are tags the query mechanism and folders presentational? Queries today use `index.pages("todo")` etc., so state which is canonical if they ever disagree (page moved, tag forgotten).
+- When a tag earns its existence: queried by a live table/schema, cross-folder classification, or a state-machine vocabulary. Singleton-object tags (`board`, `protocol`, index pages) presumably fail that bar; say so or justify them.
+- Whether tag schemas (SilverBullet Templates/Tags-and-Schemas skill: required fields, types) should define each tag's frontmatter, or whether a documented minimal field list is enough until a query actually needs enforcement.
+
+## 3. Frontmatter fields
+
+- `title` duplicates the H1 and the page name on every task page, and the [[Todos]] table displays `p.title` while linking by page name: renaming one without the others drifts silently. Decide whether `title` exists at all, or is derived.
+- Date fields have three names for similar jobs: `opened` (todo), `started` (research), `updated` (agent, hand-maintained). `Agents/root` still says `updated: 2026-12-31` and `status: active` with a checkpoint-3 task line, while its body is a 24-bullet changelog containing superseded claims (e.g. server-only MCP grants, the since-removed seed template). Built-in `created`/`lastModified` exist but reset on clone checkout (all 14 todos currently share one timestamp), so they cannot replace semantic `opened` for imported pages; decide per field: semantic frontmatter vs built-in vs dropped.
+- `status` vocabularies are implicit per type and mutually inconsistent: todo `open`/`done`, agent `active`/`blocked`/`idle`/`done`, research `active`, decision `accepted`, probe `probe`. Define the enum per tag, or state explicitly that values are illustrative.
+- Research pages reference their task by UUID in frontmatter (`todo: e8c53b30-...`) instead of a link; imported task bodies carry repo-relative links (`docs/research/...`) that do not resolve inside this space. Decide the link policy: wikilinks in-space, repo paths as plain text naming the repo.
+
+## 4. Naming and lifecycle
+
+- Page naming is mixed: kebab-case under `Todos/`, date-prefixed under `Decisions/` and `Research/`, Title-case `Board`/`Protocol`, lowercase `index`. Pick per-folder rules and a rename procedure (what updates: wikilinks, repo citations, `title` fields).
+- [[MCP Probe]] is a retained trial artifact (tag `mcp-probe`, `status: probe`) with no expiry. Decide a retirement rule for probe/scratch pages: delete, archive folder, or keep as evidence.
+- Done tasks are retained forever and the [[Todos]] Done section grows unboundedly. Keeping the pages is settled; decide the presentation cutoff (query limit, archive folder, collapsed section) if any.
+- Agent pages: lifecycle mechanics only here (when `updated` must change, what a finished pane leaves behind, current-truth body vs changelog). The role-vs-instance keying decision itself lives in [[Todos/finalize-coordination-protocol]].
+
+## Deliverable
+
+Conventions written into [[Protocol]] (once that task finalizes it), plus one migration pass over the existing pages and repo citations needed by the decisions above. No new tooling unless a decision requires it.
