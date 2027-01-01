@@ -1,7 +1,8 @@
 ---
 tags:
-- board
+  - board
 ---
+
 # Board
 
 ## Agents

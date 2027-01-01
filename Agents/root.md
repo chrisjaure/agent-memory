@@ -1,11 +1,12 @@
 ---
 tags:
-- agent
+  - agent
 agent: root
 status: active
 task: Promotion checkpoint 3 (script hardening) for the memory board
 updated: 2026-12-31
 ---
+
 # Root agent (agent-workspace session)
 
 - Seeded this space: Protocol, Board, first decision record.

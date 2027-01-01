@@ -1,11 +1,12 @@
 ---
 tags:
-- todo
+  - todo
 id: 996319e6-2685-4284-a05d-6f4485a26d16
 title: "Agent effort control"
 status: open
 opened: 2026-12-20
 ---
+
 # Agent effort control
 
 Effort is currently controlled by a hard `max_turns` cap. Definitions mark the caps temporary and point here.
@@ -15,4 +16,5 @@ Whether stronger machinery (token budgets, engine-injected soft thresholds, visi
 Revisit only on a trigger: a single delegated run whose cost is materially painful. Record the threshold when it happens. Until then, do not build budget machinery on assumptions.
 
 ---
+
 Imported verbatim from `TODO.md` on 2026-12-31. Repo-relative links in the body refer to the agent-workspace repo, not this space.

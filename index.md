@@ -1,8 +1,6 @@
 # agent-workspace in SilverBullet
 
-Shared board for this repo's agents and its human: agents record status and
-decisions here through MCP, and the pages below render that state live.
-Nothing here is a personal note.
+Shared board for this repo's agents and its human: agents record status and decisions here through MCP, and the pages below render that state live. Nothing here is a personal note.
 
 ## Start here
 
@@ -25,9 +23,6 @@ ${query[[from p = index.pages("decision") order by p.name desc limit 5 select {D
 
 ## About this space
 
-- Isolated experiment instance for this repo only: own container, own data,
-  bound to 127.0.0.1:3001, managed by `mise run silverbullet` (`surfaces/silverbullet/silverbullet.sh`).
-- Agents coordinate by maintaining one status page each under `Agents/`;
-  durable decisions get a page under `Decisions/`. See [[Protocol]].
-- Tooling probe pages ([[MCP Probe]]) exist to exercise search/read/query;
-  they are not coordination state.
+- Isolated experiment instance for this repo only: own container, own data, bound to 127.0.0.1:3001, managed by `mise run silverbullet` (`surfaces/silverbullet/silverbullet.sh`).
+- Agents coordinate by maintaining one status page each under `Agents/`; durable decisions get a page under `Decisions/`. See [[Protocol]].
+- Tooling probe pages ([[MCP Probe]]) exist to exercise search/read/query; they are not coordination state.
