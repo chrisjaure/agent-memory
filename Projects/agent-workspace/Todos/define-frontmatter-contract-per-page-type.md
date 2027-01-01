@@ -19,3 +19,27 @@ Current inconsistencies to resolve per page type:
 - Research pages reference their task by UUID in frontmatter (`todo: e8c53b30-...`) instead of a link; imported task bodies carry repo-relative links (`docs/research/...`) that do not resolve inside this space. Decide the link policy: wikilinks in-space, repo paths as plain text naming the repo.
 
 Out of scope: encoding this contract as executable tag schemas (a conditional follow-on slice, created only if the decision goes that way) and agent page keying ([[Projects/agent-workspace/Todos/finalize-coordination-protocol]]).
+
+## Evidence
+
+Recorded 2027-01-01.
+
+- `title` duplicates the H1 and page name on task pages; the [[Projects/agent-workspace/Todos]] table displays `p.title` while linking by page name, so the three can drift silently.
+- Three date names for similar jobs: `opened` (todo), `started` (research), `updated` (agent, hand-maintained). Built-in `created`/`lastModified` reset on clone checkout (all todos share one timestamp after checkout), so they cannot replace semantic dates for imported pages.
+- `status` vocabularies are implicit per type: todo `open`/`done`, agent `active`/`blocked`/`idle`/`done`, research `active`, decision `accepted`, probe `probe`.
+- Research pages reference their task by UUID (`todo: e8c53b30-...`) instead of a link; imported task bodies carry repo-relative links that do not resolve in-space.
+- Mechanisms (verified live, [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]]): `tag.define` schemas can enforce field types, enums, required fields, and lint surfaces violations; no custom schemas exist in this space yet.
+
+## Proposal: per-type frontmatter contract, no `title`
+
+Status: awaiting maintainer signoff (2027-01-01).
+
+- **todo**: `tags: [todo]`, `status: open | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested). No `title`, no `id` (pending [[Projects/agent-workspace/Todos/decide-task-identifiers-uuid-vs-page-name]]).
+- **research**: `tags: [research]`, `status: active | done`, `started` (date), `task` (quoted wikilink to its todo, replacing UUID references).
+- **decision**: `tags: [decision]`, `status: accepted | superseded`. Provisional: the type has one page today.
+- **agent**: `status: active | blocked | idle | done`. Drop hand-maintained `updated`; freshness is `lastModified` on the live server (clone-reset caveat noted, same as other built-ins).
+- **probe**: `status: probe`, pending the lifecycle slice's retirement decision.
+- **No `title` field.** Display labels derive from the page name; the Todos/Todos-chart views switch from `p.title` to name-derived labels when this is adopted (follow-on edit, not part of signoff).
+- **`status` enums are normative per type**, documented in the per-project section of [[Protocol]], not illustrative. Encoding them as executable `tag.define` schemas is the conditional follow-on slice named above.
+- **Date semantics:** `opened`/`started` are semantic creation dates in this space and survive clone checkout; that is why they stay frontmatter despite built-ins existing.
+- **Link policy:** in-space references are wikilinks (frontmatter wikilink fields quoted); repo paths are plain text naming the repo and path; new in-space writing does not use repo-relative Markdown links. Imported bodies keep their links until touched.
