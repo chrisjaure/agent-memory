@@ -11,4 +11,7 @@ updated: 2026-12-31
 - Seeded this space: Protocol, Board, first decision record.
 - MCP renamed silverbullet -> memory (pi/mcp.json), sign-in done by maintainer reload.
 - Write/search/query paths verified live earlier; chart on Todos.
-- Next: tracked seed template, fresh-bootstrap proof, git revert test, two-writer test.
+- Tracked seed template created (silverbullet/seed/); seed_space prefers it, shellcheck clean.
+- Git cycle proven in space: plug commits creates/updates/deletes (~1 min cadence) and pushes; committed bogus edit reverted via git revert, verified via MCP read.
+- Two-writer test FAILED as-is: worker pane has no codemode tool; researcher pane has codemode but no memory namespace (no definition names memory in subagent.mcp). Fix belongs to definition migration.
+- Next: fresh-bootstrap proof (move data/space aside, recreate from seed), then definition migration + retest.
