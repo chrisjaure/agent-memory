@@ -13,8 +13,10 @@ ${todoChart()}
 
 ## Open
 
-${query[[from p = index.pages("todo") where p.status == "open" order by p.opened select {Todo = markdown.link(p), Title = p.title, Status = p.status, Opened = p.opened}]]}
+${todoGroupedList("open")}
 
 ## Done
 
-Seeded from `TODO.md` git history (entries removed from that file when resolved); pages are retained here as the record. ${query[[from p = index.pages("todo") where p.status == "done" order by p.resolved desc select {Todo = markdown.link(p), Title = p.title, Resolved = p.resolved}]]}
+Seeded from `TODO.md` git history (entries removed from that file when resolved); pages are retained here as the record.
+
+${todoGroupedList("done")}

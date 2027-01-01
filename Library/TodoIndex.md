@@ -1,6 +1,11 @@
 ```space-lua
 function todoGroupedList(status)
-  local rows = query[[from p = index.pages("todo") select {name = p.name, title = p.title, status = p.status, parent = p.parent, opened = p.opened, resolved = p.resolved}]]
+  local rows = query[[from p = index.pages("todo") select {name = p.name, title = p.title, status = p.status, parent = p.parent, opened = p.opened}]]
+  -- resolved is fetched separately: selecting it together with the sparse parent field drops parent (observed in this SilverBullet version)
+  local dateRows = query[[from p = index.pages("todo") select {name = p.name, resolved = p.resolved}]]
+  local resolvedBy = {}
+  for i = 1, #dateRows do resolvedBy[dateRows[i].name] = dateRows[i].resolved end
+  for i = 1, #rows do rows[i].resolved = resolvedBy[rows[i].name] end
   local function parentName(raw)
     if raw == nil then return nil end
     local s = tostring(raw)
