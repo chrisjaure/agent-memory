@@ -19,7 +19,7 @@ Only these three things need you. Everything else (writing the text, the [[Proto
 3. **When.** Now, or after those first two tasks use the protocol informally? Root recommendation: **guide now** (so future sessions can find and follow it), ADR later per item 2.
 
 Reply with picks (or accept the recommendations) and graduation proceeds.
-**Decision record:** 2027-01-01 maintainer: ADR later; timing now; home is not a guide (guides are for humans customizing the workspace). Agent procedures belong in `AGENTS.md`, or `pi/AGENTS.md` if global. Destination needs more thought.
+**Decision record:** 2027-01-01 maintainer: ADR later; timing now; home is not a guide (guides are for humans customizing the workspace). Agent procedures belong in `AGENTS.md`, or `pi/AGENTS.md` if global. Destination needs more thought. Update 2027-01-01: global skill only (`pi/skills/`); all project agents inherit `memory` MCP access (maintainer-confirmed), so the space gets project-specific root folders; existing pages move under the agent-workspace project folder while migration is cheap; boards both per-project and cross-project. Current `Agents/` protocol is not maintainer-approved (see [[Todos/finalize-coordination-protocol]]).
 
 **Problem:** [[Todos/define-recording-protocol-for-memory-pages]] is adopted provisional and governs recording in principle, but nothing mechanically consumes it: [[Protocol]] does not mention it, no query or lint reads its section marking, and a fresh session following Protocol and the Board would never encounter it. Adoption without a discovery path produces no observed usage to adapt from.
 
