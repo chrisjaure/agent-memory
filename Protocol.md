@@ -35,7 +35,7 @@ Anything whose main content is a status belongs in this space, not in git: flipp
 
 ## Recording
 
-What a page must contain to steer later agents who were not in the session that wrote it. The failure mode this suppresses is smuggling unapproved choices into shared state as settled fact, or closing work without the required signoff and record. How to operate the surface itself (project folders, read/edit discipline, grants) lives in the harness skill, not here.
+What a page must contain to steer later agents who were not in the session that wrote it. The failure mode this suppresses is smuggling unapproved choices into shared state as settled fact, or closing work without the required signoff and record. How to operate the surface itself (project folders, read/edit discipline, grants) lives in the `memory-use` harness skill, not here.
 
 ### Record shape
 
@@ -46,14 +46,15 @@ What a page must contain to steer later agents who were not in the session that 
 
 ### Proposals
 
-- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading whose first line is `Status: proposal, awaiting user signoff`.
+- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading whose first line is `Status: proposal, awaiting maintainer signoff`.
 - Proposal state is section-local. Never invent frontmatter statuses for it, and never let proposed text into Evidence sections.
 - On signoff, replace the Proposal with the decision. On rejection, remove it in the same edit. No stale proposals left standing.
 - Unsure if something is scope creep? It goes in a Proposal.
+- Deleting, renaming, or migrating pages, and creating new page types, frontmatter fields, tags, or naming rules, are likewise proposal-gated. (Scratch/probe retirement follows Completion below.)
 
 ### Completion
 
-- Decision-bearing tasks (conventions, protocols, schemas, scope) close only with user signoff. Other tasks close with the project's full completion record: whatever fields that project requires (dates, discharging change), recorded on the retained page.
+- Decision-bearing tasks (conventions, protocols, schemas, scope) close only with maintainer signoff. Other tasks close with the project's full completion record: whatever fields that project requires (dates, discharging change), recorded on the retained page.
 - Completed pages are kept as the record, never deleted. Retirement of scratch or probe pages follows the project's lifecycle rules; when unsettled, propose first.
 
 ### Decisions and corrections

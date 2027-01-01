@@ -5,7 +5,7 @@ title: "Graduate recording protocol to repo record"
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 status: open
 opened: 2027-01-01
-description: Move the adopted provisional recording protocol from its task page into a canonical repo record with a Protocol pointer, re-running the ADR test at graduation.
+description: Recording protocol text now lives in the Protocol Recording section and surface mechanics in the memory-use skill; ADR review deferred until observed usage, re-run the ADR test then.
 ---
 
 # Graduate recording protocol to repo record

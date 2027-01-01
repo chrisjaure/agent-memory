@@ -16,4 +16,6 @@ The in-space [[Protocol]] page is trial-era working text, deliberately not final
 - **Stale trial narrative**: Protocol and agent pages still carry checkpoint and draft-PR narration from the adoption trial ("checkpoint 3 hardening done on PR branch", "PR #66 draft", next-step lines). Rewrite as current truth when finalizing; script-path mentions were already updated mechanically during the surfaces/ move.
 - **Pane-facing tool usage**: basic `memory` tool usage belongs here once finalized (panes call via `codemode`; `read`/`search` take `space: agent-workspace` for the bundled instance; read-only roles are not granted `help`, so they pass the space name directly). Interim note lives in the repo connector guide (docs/guides/silverbullet-mcp.md, step 3).
 
+Note (2027-01-01): [[Protocol]] now hosts the Recording section (the recording protocol graduated there); that section is live guidance even though the rest of Protocol remains trial text under this slice.
+
 Until this closes, treat Protocol as guidance under revision, not settled contract.
