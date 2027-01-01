@@ -17,6 +17,8 @@ description: Move existing space pages under per-project root folders, add per-p
 - [[Todos/research-silverbullet-mechanisms-for-rigor]]: the space Lua API has no rename/move function (`writePage`/`deletePage` exist); rename UI commands were not exercised headlessly. Migration is therefore copy to new path, rewrite wikilinks, delete old page, verify.
 - [[Todos/graduate-recording-protocol-to-repo-record]] decision record: move everything while migration is cheap; boards both per-project and cross-project.
 - [[Todos/define-page-naming-conventions]] owns the general rename procedure; this task is its first execution, not a substitute for that decision.
+- Inventory (researcher, 2027-01-01): 122 pages total; project-relevant set is 26 `Todos/*` plus root pages, `Decisions/` (1), `Research/` (1), `Library/TodoChart`+`Library/TodoIndex`, `Agents/` (2, excluded above). `Library/Std` (80 pages) is upstream shipped content. Heaviest inbound targets: `Todos/memory-rigor` (19), `Protocol` (16), `Todos/finalize-coordination-protocol` (13), `Board` (9). Frontmatter wikilinks: only `parent` fields on `Todos/*` slices.
+- Rename probe (worker, 2027-01-01): no mechanism rewrites wikilinks. MCP and Lua have no rename; UI rename commands hang headlessly (await prompt); filesystem `mv` and copy+delete both leave plain, aliased, and frontmatter links byte-identical (dangling). Migration mechanism is therefore writePage new path, rewrite referring pages preserving aliases, deletePage old, verify by search. Probe scratch pages cleaned up and verified gone.
 
 **Open questions**
 
