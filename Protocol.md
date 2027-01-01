@@ -67,6 +67,7 @@ What a page must contain to steer later agents who were not in the session that 
 Amend this section in place when observed usage shows a rule wrong, costly, or missing. Append a one-line amendment log entry (date, change) when you do.
 
 - 2027-01-01: recording sections added here (split from the global skill draft; surface mechanics live in the `memory-use` skill).
+- 2027-01-01: review trigger (a) fired (first two decision slices signed off and recorded under this protocol: task identifiers, frontmatter contract); no amendment needed, no misfires observed.
 
 ## Scope
 

@@ -32,7 +32,7 @@ Recorded 2027-01-01.
 
 ## Decision: drop `id`; page path is the identifier
 
-Signed off by maintainer 2027-01-01. Adoption sweep in progress (2027-01-01): space `id` strip and repo citation PR; this page flips to done when the PR merges.
+Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until observed usage; maintainer decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]). Adoption executed 2027-01-01: space `id` strip done; repo citations in [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67); this page flips to done when the PR merges.
 
 - No `id` field on new task pages.
 - In-space references are wikilinks using the full page path.
