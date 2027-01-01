@@ -4,7 +4,7 @@ tags:
 title: "Decide adopting the Threads pattern"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Decide adopting the Threads pattern

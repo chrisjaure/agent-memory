@@ -4,7 +4,7 @@ tags:
 title: "Define recording protocol for memory pages"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Define recording protocol for memory pages

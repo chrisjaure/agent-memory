@@ -4,7 +4,7 @@ tags:
 title: "Define frontmatter contract per page type"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Define frontmatter contract per page type

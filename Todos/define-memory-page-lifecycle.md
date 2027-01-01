@@ -4,7 +4,7 @@ tags:
 title: "Define memory page lifecycle"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Define memory page lifecycle

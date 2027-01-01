@@ -4,7 +4,7 @@ tags:
 title: "Decide tag taxonomy: folder vs tag"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Decide tag taxonomy: folder vs tag

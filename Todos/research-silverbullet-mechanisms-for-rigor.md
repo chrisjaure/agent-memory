@@ -4,7 +4,7 @@ tags:
 title: "Research SilverBullet mechanisms for rigor"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Research SilverBullet mechanisms for rigor

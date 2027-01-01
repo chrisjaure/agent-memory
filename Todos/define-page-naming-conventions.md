@@ -4,7 +4,7 @@ tags:
 title: "Define page naming conventions"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Define page naming conventions
