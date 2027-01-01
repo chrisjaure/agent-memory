@@ -77,20 +77,12 @@ Must propose for maintainer approval first:
 - When a proposal is rejected or replaced, the Proposal section is rewritten or removed in the same edit that records the outcome; stale proposals are stale traces and mislead exactly like stale status.
 - Claim conventions for overlapping work are deferred as one unit (location, fields, keying, release, expiry) to [[Todos/finalize-coordination-protocol]], with expiry/freshness mechanics in [[Todos/define-memory-page-lifecycle]]. This protocol deliberately does not settle mechanism or location. Until those slices decide, overlapping work follows existing practice: check [[Board]] before starting, record claims on one's own agent status page, one writer per page.
 
-### 6. When to promote a decision to an ADR (apply at signoff, every time)
+### 6. ADR promotion: apply the repo rule at signoff, record the outcome here
 
-This section operationalizes the standing rule in CONTRIBUTING.md and docs/adr/README.md for decisions recorded in this space, so the ADR question is answered by test rather than remade per decision. The repo documents govern; this is a checklist, not a replacement.
+Whether a decision becomes an ADR is governed solely by CONTRIBUTING.md (Architecture Decision Records) and docs/adr/README.md; this protocol does not restate them. What this protocol adds is the trigger and the bookkeeping for decisions taken in this space:
 
-At maintainer signoff on any decision, ask:
-1. Could a future change plausibly re-litigate this? (A trade-off was weighed and an alternative lost.)
-2. Does it constrain how future work must be done, beyond this task? (Other sessions will be bound by it.)
-3. Is reversal costly, or would reversal without a record look arbitrary?
+- Trigger: at maintainer signoff on any decision recorded on a memory page, run the CONTRIBUTING.md ADR test then and there, before the decision text graduates anywhere. The question is answered once, at signoff, not remade at graduation time.
+- Bookkeeping: the task's Resolution section records the outcome in one line (ADR candidate, with the PR lane to draft it; living-document guidance, with its home; known limitation; or finding only), so a later session can see the question was asked and how it was answered.
+- Graduation destinations follow the repo rule: ADR candidates go through the PR lane; revisable conventions (status vocabularies, naming rules, marking) go to a living guide/protocol section revisable in place; limitations and bare findings follow their existing non-ADR homes.
 
-- Any yes: ADR candidate. It is drafted in the PR branch at merge intent (never maintained while still churning), lands accepted with the merge, is dated by the merging PR, is immutable afterward (supersede, do not rewrite), and is recorded at decision level without implementation detail, per docs/adr/README.md. Cardinality is per separable decision, not per PR. The PR description's Decisions section answers either way: draft the ADR, or state `No ADR: <reason>`.
-- All no: living-document territory. The decision is recorded as a task resolution here plus, where it is durable working guidance, a guide/protocol section that future sessions can revise in place. Examples: per-type status vocabularies, naming rules, marking conventions.
-- Not ADRs regardless: accepted limitations of a shipped mechanism (they live in architecture's known-limitations list and are pruned when fixed), and findings/measurements with no binding decision (they graduate to git history via the research index).
-
-Worked applications:
-- This recording protocol: it binds every future session that writes memory pages (test 2 = yes), so applying the test makes it an ADR candidate at graduation; the final call is made in the PR lane per CONTRIBUTING.md, not pre-settled here. Its operational text still lives in a living guide; an ADR would record the decision and its alternatives, not restate the protocol.
-- [[Todos/decide-task-identifiers-uuid-vs-page-name]]: if the decision keeps or drops UUIDs space-wide, it binds all future pages and repo citations (tests 1 and 2 yes) and would likely be an ADR superseding part of ADR-0024. If it merely sets a link style, likely living-document only.
-- [[Todos/define-frontmatter-contract-per-page-type]]: per-type field/status vocabularies are revisable conventions (living document), unless a schema-enforcement choice creates a binding constraint future work must respect, which would be its own ADR candidate.
+Application to this protocol: it binds every future session that writes memory pages, so signoff should expect the ADR-candidate outcome under the repo test, with the final call made in the PR lane. If it becomes an ADR, the ADR records the decision and alternatives; the operational text still lives in a living guide.
