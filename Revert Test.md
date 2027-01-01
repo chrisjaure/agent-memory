@@ -1,3 +1,3 @@
 # Revert test
 
-BOGUS EDIT
+Sacrificial page for git revert proof.
