@@ -4,11 +4,12 @@ tags:
 title: "Define page naming conventions"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Define page naming conventions
 
-Parent: [[Todos/memory-rigor]]. Depends on [[Todos/decide-task-identifiers-uuid-vs-page-name]] (rename behavior).
+Depends on [[Todos/decide-task-identifiers-uuid-vs-page-name]] (rename behavior).
 
 Current state: naming is mixed. Kebab-case under `Todos/`, date-prefixed under `Decisions/` and `Research/`, Title-case `Board`/`Protocol`, lowercase `index`. Upstream Threads use dated slugs (`Threads/YYYY-MM-DD-<slug>`).
 

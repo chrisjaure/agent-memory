@@ -4,11 +4,12 @@ tags:
 title: "Research upstream prior art for rigor"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Research upstream prior art for rigor
 
-Parent: [[Todos/memory-rigor]]. One of two research slices that precede the rigor decisions; record findings with sources on this page before any dependent decision is taken.
+One of two research slices that precede the rigor decisions; record findings with sources on this page before any dependent decision is taken.
 
 Sources to examine:
 

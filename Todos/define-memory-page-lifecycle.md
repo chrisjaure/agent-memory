@@ -4,11 +4,12 @@ tags:
 title: "Define memory page lifecycle"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Define memory page lifecycle
 
-Parent: [[Todos/memory-rigor]]. Depends on [[Todos/define-frontmatter-contract-per-page-type]].
+Depends on [[Todos/define-frontmatter-contract-per-page-type]].
 
 Lifecycle questions, mechanics only:
 

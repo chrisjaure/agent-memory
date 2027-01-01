@@ -4,11 +4,12 @@ tags:
 title: "Decide tag taxonomy: folder vs tag"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Decide tag taxonomy: folder vs tag
 
-Parent: [[Todos/memory-rigor]]. Depends on both research slices.
+Depends on both research slices.
 
 Current state: tags mostly duplicate the folder a page sits in, or exist exactly once. `todo` (14 pages, all under `Todos/`), `agent` (2, under `Agents/`), `decision` (1, under `Decisions/`), `research` (1, under `Research/`), plus singletons `board`, `protocol`, `todo-index`, `research-index`, `mcp-probe`. Meanwhile `index` and [[Library/TodoChart]] carry no tags at all, and `Library/Std/` holds 80 system pages outside the convention. Tagging is currently "tag what was seeded", not a taxonomy.
 

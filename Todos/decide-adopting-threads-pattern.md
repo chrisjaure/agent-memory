@@ -4,11 +4,12 @@ tags:
 title: "Decide adopting the Threads pattern"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Decide adopting the Threads pattern
 
-Parent: [[Todos/memory-rigor]]. Depends on [[Todos/research-upstream-prior-art-for-rigor]]; overlaps [[Todos/finalize-coordination-protocol]] on graduation.
+Depends on [[Todos/research-upstream-prior-art-for-rigor]]; overlaps [[Todos/finalize-coordination-protocol]] on graduation.
 
 Source: [AI] Idea: Threads (community.silverbullet.md/t/ai-idea-threads/4650), Zef's proposal plus a working Library implementation (thread schema, `thread.*` Lua API, mentions-as-inbox, identities; companion Library/Agent Messaging for identities and assignments). The maintainer participated in that discussion (posts arguing for handyman-agent translation for worker-role humans).
 

@@ -4,11 +4,12 @@ tags:
 title: "Define recording protocol for memory pages"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Define recording protocol for memory pages
 
-Parent: [[Todos/memory-rigor]]. This slice is first because it governs how the other rigor slices, and future memory pages, get recorded.
+This slice is first because it governs how the other rigor slices, and future memory pages, get recorded.
 
 Question: when an agent records a task or page in this space, which choices may it assert on its own (observed current state, with evidence) and which must it propose for maintainer approval first (scope, endpoint, canonical home, migration extent)?
 

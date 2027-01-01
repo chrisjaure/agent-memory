@@ -4,11 +4,12 @@ tags:
 title: "Define frontmatter contract per page type"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Define frontmatter contract per page type
 
-Parent: [[Todos/memory-rigor]]. Depends on both research slices.
+Depends on both research slices.
 
 Current inconsistencies to resolve per page type:
 

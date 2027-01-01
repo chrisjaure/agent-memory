@@ -4,11 +4,12 @@ tags:
 title: "Decide task identifiers: UUID vs page name"
 status: open
 opened: 2027-01-01
+parent: [[Todos/memory-rigor]]
 ---
 
 # Decide task identifiers: UUID vs page name
 
-Parent: [[Todos/memory-rigor]]. Depends on both research slices: [[Todos/research-silverbullet-mechanisms-for-rigor]] and [[Todos/research-upstream-prior-art-for-rigor]].
+Depends on both research slices: [[Todos/research-silverbullet-mechanisms-for-rigor]] and [[Todos/research-upstream-prior-art-for-rigor]].
 
 Current state: 11 of 14 task pages carry a UUID `id`; the 3 pre-UUID seeded tasks have none, so the field is already optional in practice. Nothing queries by `id` today (the [[Todos]] tables and [[Library/TodoChart]] select name/title/status/dates), yet citations still use UUIDs: the research probe page references its task as `todo: e8c53b30-...` in frontmatter, [[Todos/scheduling-primitive]] mentions `66a9f309-...` in prose, and repo documents cite short UUIDs (e.g. `996319e6` in five agent definitions; `e8c53b30` in `docs/personas.md`, `docs/malleability-slope.md`, `docs/architecture.md`). Repo-side citations cannot use wikilinks, and `docs/architecture.md` records that UUID citations resolve only while this server is up. Upstream prior art (Threads) identifies pages by dated slug name, with no UUIDs.
 
