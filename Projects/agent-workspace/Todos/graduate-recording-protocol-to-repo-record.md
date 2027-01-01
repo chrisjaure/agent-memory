@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Graduate recording protocol to repo record"
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 status: open
 opened: 2027-01-01
@@ -36,3 +35,4 @@ Reply with picks (or accept the recommendations) and graduation proceeds.
 - Mechanics: pointer wording in [[Protocol]], amendment-log migration (log becomes the guide's change record or stays on the closed slice page), and the recording slice's Resolution section at close.
 
 **Status: executed 2027-01-01, then split per maintainer refinement. Protocol content (record shape, proposals, completion, corrections) now lives in the [[Protocol]] page Recording section, with its amendment log there. Surface mechanics live in the global skill `pi/skills/memory-use/SKILL.md` (renamed from the recording-coordination-pages draft; Bindings names the shared-space `Projects/<project>/` rule). ADR deferred until observed usage exists (maintainer decision recorded above). This page stays open tracking only the deferred ADR review.**
+

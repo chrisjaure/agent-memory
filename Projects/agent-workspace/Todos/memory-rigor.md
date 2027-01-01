@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Define memory-space rigor: IDs, tags, and frontmatter"
 status: open
 opened: 2027-01-01
 ---
@@ -41,3 +40,4 @@ Created only if their predecessor decision goes that way; not tasks yet:
 - Execution sweeps (repo citation updates, page renames, migrations), sized and scoped at decision time, with maintainer approval.
 - [[Projects/agent-workspace/Todos/migrate-space-pages-under-project-root-folders]]: activated 2027-01-01 (maintainer decision: move everything under project root folders while cheap).
 - [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]: activated by maintainer direction 2027-01-01 (the provisional protocol has no consumer path until it graduates); created as a task rather than left conditional.
+

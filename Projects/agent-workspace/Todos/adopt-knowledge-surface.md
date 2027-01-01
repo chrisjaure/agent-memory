@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: e8c53b30-42fb-4cfa-b10b-bd5196ae66f6
-title: "Adopt a malleable knowledge surface into the workspace"
 status: open
 opened: 2026-12-21
 ---
@@ -16,3 +14,4 @@ Update 2026-12-26: bundling evaluated and rejected. An in-repo SilverBullet serv
 ---
 
 Imported verbatim from `TODO.md` on 2026-12-31. Repo-relative links in the body refer to the agent-workspace repo, not this space.
+

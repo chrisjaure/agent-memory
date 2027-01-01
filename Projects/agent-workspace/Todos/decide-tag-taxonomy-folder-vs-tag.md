@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Decide tag taxonomy: folder vs tag"
 status: open
 opened: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"

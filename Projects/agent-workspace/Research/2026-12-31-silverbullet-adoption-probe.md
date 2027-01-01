@@ -2,8 +2,8 @@
 tags:
   - research
 status: active
-todo: e8c53b30-42fb-4cfa-b10b-bd5196ae66f6
 started: 2026-12-31
+task: "[[Projects/agent-workspace/Todos/adopt-knowledge-surface]]"
 ---
 
 # SilverBullet adoption probe (this repo)
@@ -13,7 +13,7 @@ Question: can a repo-local, isolated SilverBullet instance serve as (a) the surf
 ## Prior record
 
 - Research verdict (2026-12-13, in repo `docs/research/knowledge-surface.md`): a GUI over plain Markdown is needed beyond the terminal; SilverBullet observed in daily use in the maintainer's external notes.
-- 2026-12-26 update in TODO `e8c53b30`: bundling evaluated and rejected (in-repo server too fiddly: container, first-boot seeding, port/volume ownership). Supported pattern became an opt-in MCP connector to a user-run server (`docs/guides/silverbullet-mcp.md`). Adoption TODO stayed open.
+- 2026-12-26 update in TODO [[Projects/agent-workspace/Todos/adopt-knowledge-surface]]: bundling evaluated and rejected (in-repo server too fiddly: container, first-boot seeding, port/volume ownership). Supported pattern became an opt-in MCP connector to a user-run server (`docs/guides/silverbullet-mcp.md`). Adoption TODO stayed open.
 
 ## What changed in this probe
 
@@ -32,3 +32,4 @@ Question: can a repo-local, isolated SilverBullet instance serve as (a) the surf
 - Does encoding bootstrap in one script overturn the 2026-12-26 bundling rejection, or only for this maintainer's machine?
 - Should research drafts live here and graduate to `docs/research/` (indexed, archived on resolution) as the record? Working hypothesis.
 - Headless/subagent access: permission allowlist, direct exposure, or plain Markdown for that mode?
+

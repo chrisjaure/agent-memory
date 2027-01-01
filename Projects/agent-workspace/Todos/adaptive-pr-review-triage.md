@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: 934e47ad-6666-46e9-8141-e79fc2aa16df
-title: "Adaptive PR review triage as a real subsystem"
 status: open
 opened: 2026-12-25
 ---
@@ -18,3 +16,4 @@ When picked up, build it as a subsystem, not a script pile: (1) a root-invoked s
 ---
 
 Imported verbatim from `TODO.md` on 2026-12-31. Repo-relative links in the body refer to the agent-workspace repo, not this space.
+

@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: 996319e6-2685-4284-a05d-6f4485a26d16
-title: "Agent effort control"
 status: open
 opened: 2026-12-20
 ---
@@ -18,3 +16,4 @@ Revisit only on a trigger: a single delegated run whose cost is materially painf
 ---
 
 Imported verbatim from `TODO.md` on 2026-12-31. Repo-relative links in the body refer to the agent-workspace repo, not this space.
+

@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Default `git diff` pager doesn't work with `bench diff`"
 status: done
 opened: 2026-11-28
 resolved: 2026-12-09
@@ -18,3 +17,4 @@ Resolved by `a08b484` ("portability improvements (#1)"): bench diff owns its pag
 ---
 
 Imported from `TODO.md` git history on 2026-12-31 (entry removed when resolved).
+

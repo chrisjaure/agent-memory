@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: d983a459-16d9-4805-827d-6313294a96b8
-title: "Test refactor"
 status: open
 opened: 2026-12-31
 ---
@@ -14,3 +12,4 @@ I pretty much let my agents write the tests in this repo without much oversight.
 ---
 
 Imported verbatim from `TODO.md` on 2026-12-31. Repo-relative links in the body refer to the agent-workspace repo, not this space.
+

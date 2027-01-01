@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Decide adopting the Threads pattern"
 status: open
 opened: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"

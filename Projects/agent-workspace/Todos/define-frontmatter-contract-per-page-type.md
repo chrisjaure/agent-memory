@@ -1,8 +1,7 @@
 ---
 tags:
   - todo
-title: "Define frontmatter contract per page type"
-status: open
+status: in-progress
 opened: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
@@ -30,9 +29,9 @@ Recorded 2027-01-01.
 - Research pages reference their task by UUID (`todo: e8c53b30-...`) instead of a link; imported task bodies carry repo-relative links that do not resolve in-space.
 - Mechanisms (verified live, [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]]): `tag.define` schemas can enforce field types, enums, required fields, and lint surfaces violations; no custom schemas exist in this space yet.
 
-## Proposal: per-type frontmatter contract, no `title`
+## Decision: per-type frontmatter contract, no `title`
 
-Status: awaiting maintainer signoff (2027-01-01).
+Signed off by maintainer 2027-01-01. Adoption sweep in progress (2027-01-01): space `title` strip and view updates, landing with the repo citation PR; this page flips to done when the PR merges.
 
 - **todo**: `tags: [todo]`, `status: open | in-progress | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested). No `title`, no `id` (pending [[Projects/agent-workspace/Todos/decide-task-identifiers-uuid-vs-page-name]]). `in-progress` is the claim state: an agent session flips `open` to `in-progress` when it starts work. Who holds the claim (owner field, keying, expiry) is not defined here; it belongs to [[Projects/agent-workspace/Todos/finalize-coordination-protocol]], which already owns claim location and fields.
 - **research**: `tags: [research]`, `status: active | done`, `started` (date), `task` (quoted wikilink to its todo, replacing UUID references).

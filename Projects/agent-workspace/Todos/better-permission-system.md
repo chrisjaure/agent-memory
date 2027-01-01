@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: 675fd34b-939f-4f50-881d-5efcbb03eda8
-title: "Better permission system"
 status: open
 opened: 2026-11-27
 ---
@@ -16,3 +14,4 @@ Update 2026-12-26: I discovered auto-approve mode which eases the friction and i
 ---
 
 Imported verbatim from `TODO.md` on 2026-12-31. Repo-relative links in the body refer to the agent-workspace repo, not this space.
+

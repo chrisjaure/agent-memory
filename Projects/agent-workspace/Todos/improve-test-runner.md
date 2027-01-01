@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: f266b685-1f3e-4b25-8d93-e2644e459858
-title: "Improve test runner/test suite"
 status: done
 opened: 2026-12-20
 resolved: 2026-12-21
@@ -19,3 +17,4 @@ Shipped in PR #18 (`1822672`): the `check`/`check:full` interface, derived selec
 ---
 
 Imported from `TODO.md` git history on 2026-12-31 (entry removed when resolved).
+

@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Research SilverBullet mechanisms for rigor"
 status: done
 opened: 2027-01-01
 resolved: 2027-01-01
@@ -102,3 +101,4 @@ Findings above answer this slice's questions for this space's SilverBullet versi
 - Mentions to unregistered names (e.g. `@root`): belongs to [[Projects/agent-workspace/Todos/decide-adopting-threads-pattern]], where identity resolution is the decision.
 - SLIQ sparse-field quirk (parent+resolved): reproduced and query shapes recorded above; root cause/generality is a documented sharp edge for the decisions to design around (whole-object select or separate merged queries), not a blocker.
 - Interactive rename UI: headless syscall path verified; UI path is not on any decision's critical path.
+

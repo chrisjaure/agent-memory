@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Define memory page lifecycle"
 status: open
 opened: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"

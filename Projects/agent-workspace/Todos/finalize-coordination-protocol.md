@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: 73e4172e-bdfc-428b-aff3-bda6c79b297c
-title: "Finalize coordination-space Protocol"
 status: open
 opened: 2027-01-01
 ---
@@ -19,3 +17,4 @@ The in-space [[Protocol]] page is trial-era working text, deliberately not final
 Note (2027-01-01): [[Protocol]] now hosts the Recording section (the recording protocol graduated there); that section is live guidance even though the rest of Protocol remains trial text under this slice.
 
 Until this closes, treat Protocol as guidance under revision, not settled contract.
+

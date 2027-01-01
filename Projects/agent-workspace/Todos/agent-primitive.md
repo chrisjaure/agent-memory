@@ -1,8 +1,6 @@
 ---
 tags:
   - todo
-id: a9bc2321-1d40-40a3-b08c-83f3def880a0
-title: "Agent primitive"
 status: done
 opened: 2026-12-11
 resolved: 2026-12-20
@@ -19,3 +17,4 @@ Resolved by `0abce6a` ("feat(agents): agent primitive, launcher, and receiver (s
 ---
 
 Imported from `TODO.md` git history on 2026-12-31 (entry removed when resolved).
+

@@ -1,7 +1,6 @@
 ---
 tags:
   - todo
-title: "Visualize customizations on a gentle slope of malleability"
 status: done
 opened: 2026-11-29
 resolved: 2026-12-12
@@ -18,3 +17,4 @@ Resolved by `3c1511c` ("docs: visualize roles and actions (#2)"): the workspace 
 ---
 
 Imported from `TODO.md` git history on 2026-12-31 (entry removed when resolved).
+

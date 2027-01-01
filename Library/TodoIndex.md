@@ -1,6 +1,6 @@
 ```space-lua
 function todoGroupedList(status)
-  local rows = query[[from p = index.pages("todo") select {name = p.name, title = p.title, status = p.status, parent = p.parent, opened = p.opened}]]
+  local rows = query[[from p = index.pages("todo") select {name = p.name, status = p.status, parent = p.parent, opened = p.opened}]]
   -- resolved is fetched separately: selecting it together with the sparse parent field drops parent (observed in this SilverBullet version)
   local dateRows = query[[from p = index.pages("todo") select {name = p.name, resolved = p.resolved}]]
   local resolvedBy = {}
@@ -13,6 +13,12 @@ function todoGroupedList(status)
       return string.sub(s, 3, -3)
     end
     return s
+  end
+  local function baseName(name)
+    for i = #name, 1, -1 do
+      if string.sub(name, i, i) == "/" then return string.sub(name, i + 1) end
+    end
+    return name
   end
   local function dateStr(v)
     if v == nil then return nil end
@@ -46,7 +52,7 @@ function todoGroupedList(status)
     table.sort(list, function(a, b)
       local da, db = dateStr(a[dateField]) or "", dateStr(b[dateField]) or ""
       if da ~= db then return da < db end
-      return (a.title or a.name) < (b.title or b.name)
+      return baseName(a.name) < baseName(b.name)
     end)
   end
   sortRows(roots)
@@ -56,7 +62,7 @@ function todoGroupedList(status)
     if visited[r.name] then return end
     visited[r.name] = true
     local indent = string.rep("  ", depth)
-    local label = r.title or r.name
+    local label = baseName(r.name)
     local d = dateStr(r[dateField])
     local line = indent .. "- [[" .. r.name .. "|" .. label .. "]]"
     if d then line = line .. " (" .. dateField .. " " .. d .. ")" end
