@@ -4,7 +4,7 @@ tags:
 title: "Decide task identifiers: UUID vs page name"
 status: open
 opened: 2027-01-01
-parent: [[Todos/memory-rigor]]
+parent: "[[Todos/memory-rigor]]"
 ---
 
 # Decide task identifiers: UUID vs page name
