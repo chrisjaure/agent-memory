@@ -39,4 +39,5 @@ Created only if their predecessor decision goes that way; not tasks yet:
 - Tag-schema encoding in Library `tag.define` definitions, if the frontmatter/tag decisions choose executable schemas.
 - Threads implementation (Library import, identities, grants), if Threads are adopted.
 - Execution sweeps (repo citation updates, page renames, migrations), sized and scoped at decision time, with maintainer approval.
+- [[Todos/migrate-space-pages-under-project-root-folders]]: activated 2027-01-01 (maintainer decision: move everything under project root folders while cheap).
 - [[Todos/graduate-recording-protocol-to-repo-record]]: activated by maintainer direction 2027-01-01 (the provisional protocol has no consumer path until it graduates); created as a task rather than left conditional.
