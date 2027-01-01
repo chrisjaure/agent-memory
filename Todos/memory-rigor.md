@@ -46,6 +46,22 @@ Decide (and write as surface guidance in [[Protocol]]):
 - Done tasks are retained forever and the [[Todos]] Done section grows unboundedly. Keeping the pages is settled; decide the presentation cutoff (query limit, archive folder, collapsed section) if any.
 - Agent pages: lifecycle mechanics only here (when `updated` must change, what a finished pane leaves behind, current-truth body vs changelog). The role-vs-instance keying decision itself lives in [[Todos/finalize-coordination-protocol]].
 
+## 5. Conversations: the Threads pattern (upstream, 2026-12-13)
+
+Source: [AI] Idea: Threads (community.silverbullet.md/t/ai-idea-threads/4650), Zef's proposal plus a working Library implementation (thread schema, `thread.*` Lua API, mentions-as-inbox, identities; companion Library/Agent Messaging for identities and assignments). Thread participants in that discussion include the maintainer (posts arguing for handyman-agent translation for worker-role humans).
+
+What it gives this space:
+
+- A page type we lack: an append-only conversation page (`Threads/YYYY-MM-DD-<slug>`, tag `thread`, messages separated by `---` under ` **sender** (timestamp):` headers, newest last). Today multi-party back-and-forth has no home, which is part of why `Agents/root` accreted a changelog body: operational narrative had nowhere else to go.
+- Mentions as the inbox: `@identity` in a message body means "needs attention", removed (`@name` to `name`, transcript kept readable) only after that identity responds. That is a polling primitive we do not use; our [[Protocol]] instead tells agents to check [[Board]] before overlapping work. Decide whether mentions supplement or replace board-checking for handoffs, and what an identity is here (role? instance? subagent panes currently cannot write memory pages at all: read/search only, so thread participation would be root/worker/human unless grants change). Zef's caveat applies verbatim: sender names are self-declared, not authentication or authority.
+- Graduation with a conflict problem: threads are ephemeral; durable conclusions graduate into canonical pages (Decisions, task pages) with a link back. A discussant (maxxflyer, post 8) names the hard step: two threads concluding differently and both writing the same canonical page. Last-write-wins loses the reasons; keeping both with thread links preserves them. That policy question is the same one [[Todos/finalize-coordination-protocol]] already carries for Decisions pages, so settle it once, for threads and plain sessions alike.
+- Vocabulary alignment pressure: the upstream thread schema uses `started`/`ended` dates, `status: open/resolved`, and `displayName` as the title field, where this space uses `opened`/`resolved`, `open/done`, and `title`. If Threads are adopted here, decide per field: adopt upstream names, map them, or diverge on purpose. The same schema-first move (tag defines status enum + date fields) is available for our `todo`/`agent` tags under decision 2.
+- No UUIDs: threads are identified by dated slug page name, reinforcing decision 1's drop-`id` direction.
+
+Implementation notes from the thread, if adopted: one implementer (lutzky) reports `resolveMentions` cannot yet resolve only the mentions inside a single comment when replying in an ordinary document, and compensates for mention-polling with a cron job on a cheap model ("ralph loop"). Our panes poll on session start only; headless polling is already known-blocked (codemode approval gate).
+
+Decide: adopt Threads here (import the Library, with what identity/grant changes?), defer until pane write-grants exist, or keep conversation in chat/agent pages and record why not.
+
 ## Deliverable
 
 Conventions written into [[Protocol]] (once that task finalizes it), plus one migration pass over the existing pages and repo citations needed by the decisions above. No new tooling unless a decision requires it.
