@@ -26,7 +26,7 @@ ${query[[from p = index.pages("decision") order by p.name desc limit 5 select {D
 ## About this space
 
 - Isolated experiment instance for this repo only: own container, own data,
-  bound to 127.0.0.1:3001, managed by `scripts/silverbullet.sh`.
+  bound to 127.0.0.1:3001, managed by `mise run silverbullet` (`surfaces/silverbullet/silverbullet.sh`).
 - Agents coordinate by maintaining one status page each under `Agents/`;
   durable decisions get a page under `Decisions/`. See [[Protocol]].
 - Tooling probe pages ([[MCP Probe]]) exist to exercise search/read/query;

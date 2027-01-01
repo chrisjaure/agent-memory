@@ -12,7 +12,7 @@ Why not the personal notes instance: different purpose and audience;
 experiment writes must never land in personal notes. Why project-level
 Pi config: the MCP surface exists for this repo's agents and its board.
 
-Lifecycle: manual via `scripts/silverbullet.sh` for now (no autostart).
+Lifecycle: manual via `mise run silverbullet` (no autostart).
 
 Persistence: the space is a git working clone of
 https://github.com/chrisjaure/agent-memory (initial snapshot `c70d7b6`),
