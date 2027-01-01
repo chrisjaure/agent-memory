@@ -4,7 +4,7 @@ tags:
 title: "Decide tag taxonomy: folder vs tag"
 status: open
 opened: 2027-01-01
-parent: "[[Todos/memory-rigor]]"
+parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
 
 # Decide tag taxonomy: folder vs tag
@@ -19,4 +19,4 @@ Decide:
 - When a tag earns its existence: queried by a live table/schema, cross-folder classification, or a state-machine vocabulary. Singleton-object tags (`board`, `protocol`, index pages) presumably fail that bar; say so or justify them.
 - Whether this space wants general surface guidance for future page types (what to tag, what to leave untagged), beyond the current types.
 
-Out of scope: executable tag schemas (conditional follow-on, after [[Todos/define-frontmatter-contract-per-page-type]]).
+Out of scope: executable tag schemas (conditional follow-on, after [[Projects/agent-workspace/Todos/define-frontmatter-contract-per-page-type]]).

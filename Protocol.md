@@ -31,7 +31,7 @@ Rules:
 
 ## Status-bearing things live here
 
-Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers agent status pages above and [[Todos]] (one tagged page per task under `Todos/`, `status` field, UUID in `id` never reused; when done, set `status: done` and add a `resolved` date, and keep the page). Durable content behind a status (a decision, research findings) still graduates to the repo record as described below.
+Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers agent status pages above and [[Projects/agent-workspace/Todos]] (one tagged page per task under `Todos/`, `status` field, UUID in `id` never reused; when done, set `status: done` and add a `resolved` date, and keep the page). Durable content behind a status (a decision, research findings) still graduates to the repo record as described below.
 
 ## Scope
 
