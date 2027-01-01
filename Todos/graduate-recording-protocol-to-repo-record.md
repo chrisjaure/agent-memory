@@ -10,6 +10,15 @@ description: Move the adopted provisional recording protocol from its task page 
 
 # Graduate recording protocol to repo record
 
+## What needs your decision (plain version)
+
+Only these three things need you. Everything else (writing the text, the [[Protocol]] pointer, closing the old slice) is mechanical and root handles it.
+
+1. **Where the protocol text lives in the repo.** Options: (A) a new guide, `docs/guides/recording-protocol.md`; (B) a section inside the existing SilverBullet guide, `docs/guides/silverbullet-mcp.md`; (C) the surface README, `surfaces/silverbullet/README.md`. Root recommendation: **A**. The protocol is about writing memory pages generally, not about MCP mechanics, and a standalone guide is what future sessions will be pointed at.
+2. **Formal decision record (ADR) now, or later?** An ADR freezes the decision as settled history. We have adopted the protocol but not yet used it on a real task, so root's recommendation is: **later**, after the identifiers and frontmatter decisions have been recorded under it once. Graduating the guide text now does not freeze anything; the guide stays editable.
+3. **When.** Now, or after those first two tasks use the protocol informally? Root recommendation: **guide now** (so future sessions can find and follow it), ADR later per item 2.
+
+Reply with picks (or accept the recommendations) and graduation proceeds.
 **Problem:** [[Todos/define-recording-protocol-for-memory-pages]] is adopted provisional and governs recording in principle, but nothing mechanically consumes it: [[Protocol]] does not mention it, no query or lint reads its section marking, and a fresh session following Protocol and the Board would never encounter it. Adoption without a discovery path produces no observed usage to adapt from.
 
 **Evidence**
