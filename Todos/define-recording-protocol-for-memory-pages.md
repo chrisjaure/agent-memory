@@ -34,16 +34,16 @@ Pages in this space function as stigmergic traces: later agents act from what ea
 
 ## Proposal: recording protocol (awaiting maintainer signoff, 2027-01-01)
 
-Status of this section: PROPOSAL. Nothing here is settled until the maintainer approves it in session; on approval this section becomes the protocol and this banner is removed.
+Status of this section: PROPOSAL, amended 2027-01-01 per architect review (approve with changes; amendments applied, maintainer re-signoff pending on the amended text). Nothing here is settled until the maintainer approves it in session. On approval the settled text graduates per section 6 below (repo record as canonical home, pointer from [[Protocol]]); this task page then records the resolution and closes. Standing rule text does not remain inside a done task page.
 
 ### 1. What a delegated task record contains by default
 
 - Problem statement: what is wrong, missing, or undecided, in current-truth terms.
-- Evidence: observed current state only, each item carrying its source (page, file path, command and result, or URL). Label each item verified-live, cited, or inference when the distinction matters.
+- Evidence: observed current state only, each item carrying its primary source (page, file path, command and result, or URL). Verbatim quotations and measurements stay verbatim. Inferences go in Open questions or on a line explicitly marked `inference (unverified)` with premises named. Citing another page's claim inherits that claim's verification status; citation never upgrades a claim to observed state.
 - Open questions: the decisions the record exists to get answered, stated as questions.
 - Explicitly absent by default: endpoints, canonical homes, migration extents, deliverable shapes, and tool choices. Those are proposals (below), never defaults smuggled into a task body.
 
-Worked example: the first draft of [[Todos/memory-rigor]] asserted a deliverable (conventions in [[Protocol]] plus a migration pass, no new tooling) that the maintainer had not approved. Under this protocol that sentence belongs under Proposals, marked as awaiting signoff, or not at all.
+Worked example: the first draft of [[Todos/memory-rigor]] asserted a deliverable (conventions in [[Protocol]] plus a migration pass, no new tooling) that the maintainer had not approved. Under this protocol that sentence belongs under a Proposal heading, marked awaiting maintainer signoff, or not at all. The propose-first ban applies to assertions outside a marked Proposal section; naming possible options inside one is the section's purpose.
 
 ### 2. Assert vs propose
 
@@ -55,23 +55,42 @@ May assert without approval (evidence required):
 Must propose for maintainer approval first:
 - Scope of work beyond the delegated ask, and any endpoint, canonical home, or extent choice.
 - New page types, frontmatter fields, tag vocabularies, schemas, or naming rules.
-- Deleting, renaming, or migrating pages or repo files; completing a task on the maintainer's behalf where completion implies the decision under it.
-- Any sentence of the form "this will live in X / be done by Y" where X or Y was not in the ask.
+- Deleting, renaming, or migrating pages or repo files (exceptions: scratch/probe retirement, whose rule is owned by [[Todos/define-memory-page-lifecycle]]; completed task pages are never deleted, per ADR-0024).
+- Marking `status: done` on any task whose deliverable is a convention, protocol, schema, or scope decision that has not received maintainer signoff.
+- Any sentence of the form "this will live in X / be done by Y" where X or Y was not in the ask, outside a marked Proposal section.
 
 ### 3. How proposal state is marked
 
-- Findings go under a Findings heading; proposals go under a Proposal heading whose text states what signoff is being requested and what happens if approved.
-- A page makes no decision of its own merely by containing a Proposal section. Decision text enters a page (or the repo record it graduates to) only after signoff, and then the Proposal section is replaced by the decision, not left alongside it.
-- Status vocabulary stays the page's own (open/done); "proposed" is section state, not a new global status. (If experience shows section state gets missed, revisit with a frontmatter flag as its own small decision.)
+- Proposals go under a `Proposal` (or `Proposal: <topic>`) heading whose first line is `Status: proposal, awaiting maintainer signoff`, stating what signoff is requested and what happens if approved. Evidence items live in the record's Evidence section per section 1 (no separate Findings heading unless a research page's shape needs one).
+- A page makes no decision of its own merely by containing a Proposal section. Decision text enters a page (or the repo record it graduates to) only after signoff, and then the Proposal section is replaced by the decision, not left alongside it. Rejected proposals are removed in the same edit that records the outcome in the current-truth body.
+- Page `status` frontmatter stays in its existing per-type vocabulary (owned by [[Todos/define-frontmatter-contract-per-page-type]]); proposal state is section-local, not a new status. Accepted limitation: sections are invisible to Board/Todos queries, so proposed text must never enter Evidence or canonical pages before signoff. Any frontmatter proposal flag is decided with the frontmatter slice, and only if section marking proves to be missed in practice.
 
 ### 4. Who may create, complete, retire
 
-- Root and worker panes may create and edit pages within their delegated slice. Read-only panes (advisor, architect, comment-sicko, researcher, reviewer) cannot write the space; their findings return to root, and root records them with attribution. A delegated "create a task about X" to a read-only pane therefore means root creates it from the pane's returned text.
-- Each pane writes only its own slice/page (or its own agent page). Consolidation into canonical pages (Todos index, Protocol, Board) is root's step after reading the returned findings.
-- Completion requires resolution evidence on the page (what was decided or delivered, and the discharging change), per ADR-0024. Retiring probe/scratch pages follows the lifecycle slice, not ad-hoc deletion.
+- Authority follows grants, not role names. Panes with write-capable memory grants (today: worker, Pattern A) may create and edit pages within their delegated slice. Panes with read/search-only memory grants (Pattern B; the five read-only roles today) cannot write the space as delegated subagents: their findings return to the delegating root session, which records them preserving returned evidence verbatim or clearly quoted, with attribution (role, session agentId where returned, date). (Launched directly via `bench agent`, the same definitions run as unrestricted root sessions; this rule governs delegation.) Note researcher is memory-read-only but may still write repo research files via its scoped tool.
+- Each pane writes only its own slice/page (or its own agent page). That scoping is an instruction-level convention, not grant-enforced containment. Consolidation into shared leaf pages is the delegating root session's step after reading returned findings. [[Board]] and [[Todos]] are derived query views and are never hand-edited consolidation targets; claims that matter belong on pages those views query. [[Protocol]] receives consolidated text only once [[Todos/finalize-coordination-protocol]] settles its status; durable decisions graduate to repo records per ADR-0023. When the server is down: note it and proceed without the space (AGENTS.md opt-in rule).
+- Who may complete: the maintainer signs off any decision-deliverable task (section 2). Otherwise the delegating root or the slice's worker may set `status: done`, and only with the full ADR-0024 record on the page: status done, `resolved` date, discharging change named, page retained. Retiring probe/scratch pages follows [[Todos/define-memory-page-lifecycle]], which owns delete-vs-archive-vs-retain; this protocol does not pre-decide it.
 
 ### 5. Corrections and supersession
 
-- Superseded assertions are edited out of the current-truth body; git history is the audit log. No revision narration ("previously this said..."), except a one-line pointer where a reader arriving from an old link needs redirection.
+- Superseded assertions are edited out of the current-truth body; the space clone's git history is the audit log (not repo git; fresh instances without the clone have no such history, per ADR-0024). No revision narration ("previously this said..."), except a one-line pointer where a reader arriving from an old link needs redirection. Renaming a page (as opposed to replacing a claim) is approval-gated per section 2 and owned by [[Todos/define-page-naming-conventions]].
 - When a proposal is rejected or replaced, the Proposal section is rewritten or removed in the same edit that records the outcome; stale proposals are stale traces and mislead exactly like stale status.
-- Claim trace for overlapping work (stigmergy consideration above): before starting on a shared page, the agent records who/when on that page or the Board and re-reads it immediately before acting; exact fields to be settled with [[Todos/finalize-coordination-protocol]], which owns agent keying.
+- Claim conventions for overlapping work are deferred as one unit (location, fields, keying, release, expiry) to [[Todos/finalize-coordination-protocol]], with expiry/freshness mechanics in [[Todos/define-memory-page-lifecycle]]. This protocol deliberately does not settle mechanism or location. Until those slices decide, overlapping work follows existing practice: check [[Board]] before starting, record claims on one's own agent status page, one writer per page.
+
+### 6. When to promote a decision to an ADR (apply at signoff, every time)
+
+This section operationalizes the standing rule in CONTRIBUTING.md and docs/adr/README.md for decisions recorded in this space, so the ADR question is answered by test rather than remade per decision. The repo documents govern; this is a checklist, not a replacement.
+
+At maintainer signoff on any decision, ask:
+1. Could a future change plausibly re-litigate this? (A trade-off was weighed and an alternative lost.)
+2. Does it constrain how future work must be done, beyond this task? (Other sessions will be bound by it.)
+3. Is reversal costly, or would reversal without a record look arbitrary?
+
+- Any yes: ADR candidate. It is drafted in the PR branch at merge intent (never maintained while still churning), lands accepted with the merge, is dated by the merging PR, is immutable afterward (supersede, do not rewrite), and is recorded at decision level without implementation detail, per docs/adr/README.md. Cardinality is per separable decision, not per PR. The PR description's Decisions section answers either way: draft the ADR, or state `No ADR: <reason>`.
+- All no: living-document territory. The decision is recorded as a task resolution here plus, where it is durable working guidance, a guide/protocol section that future sessions can revise in place. Examples: per-type status vocabularies, naming rules, marking conventions.
+- Not ADRs regardless: accepted limitations of a shipped mechanism (they live in architecture's known-limitations list and are pruned when fixed), and findings/measurements with no binding decision (they graduate to git history via the research index).
+
+Worked applications:
+- This recording protocol: it binds every future session that writes memory pages (test 2 = yes), so applying the test makes it an ADR candidate at graduation; the final call is made in the PR lane per CONTRIBUTING.md, not pre-settled here. Its operational text still lives in a living guide; an ADR would record the decision and its alternatives, not restate the protocol.
+- [[Todos/decide-task-identifiers-uuid-vs-page-name]]: if the decision keeps or drops UUIDs space-wide, it binds all future pages and repo citations (tests 1 and 2 yes) and would likely be an ADR superseding part of ADR-0024. If it merely sets a link style, likely living-document only.
+- [[Todos/define-frontmatter-contract-per-page-type]]: per-type field/status vocabularies are revisable conventions (living document), unless a schema-enforcement choice creates a binding constraint future work must respect, which would be its own ADR candidate.
