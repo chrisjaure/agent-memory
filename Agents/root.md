@@ -19,4 +19,5 @@ updated: 2026-12-31
 - PR #66 opened as draft with ADR-0023 (bundled surface) and ADR-0024 (task status in space) drafted at merge intent.
 - Seed template removed at maintainer direction: no tracked seed setup until the space structure is decided; fresh starts get embedded stubs only. Live space remains the design exploration.
 - Checkpoint 3 hardening done on PR branch: readiness wait + bind-race retries in silverbullet.sh, no restart policy (manual lifecycle), atomic credentials/server.json writes, `mise run silverbullet` entry point, tests/mcp-config.test.ts keeps only the agent-grant assertion (claiming agents/*/AGENT.md via check:extension); pi/mcp.json is back to an explicit audit exemption. Verified by container recreate (policy no, serving, MCP reconnected, Board intact).
-- Next: checkpoint 4 TODO cutover, then checkpoint 5 docs reconciliation.
+- Checkpoint 4 TODO cutover done on PR branch: TODO.md retired to a pointer (all 8 open tasks verified in space first), 996319e6 citations in five agent definitions and README now resolve in the space.
+- Next: checkpoint 5 docs reconciliation.
