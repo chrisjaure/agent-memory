@@ -13,3 +13,8 @@ experiment writes must never land in personal notes. Why project-level
 Pi config: the MCP surface exists for this repo's agents and its board.
 
 Lifecycle: manual via `scripts/silverbullet.sh` for now (no autostart).
+
+Persistence: the space is a git working clone of
+https://github.com/chrisjaure/agent-memory (initial snapshot `c70d7b6`),
+so page writes sync there with diffs and history. Server `data/`
+(users, MCP grants) is not in git and stays local to this machine.
