@@ -10,6 +10,19 @@ opened: 2027-01-01
 
 The coordination surface is adopted (PR #66 merged 2027-01-01), but its page conventions are seeding-era convenience, not decided rigor. Settle them before more pages accumulate conventions by copy-paste. This page is deliberately the first task page created without a UUID `id`, pending decision 1 below. Scope boundary: [[Todos/finalize-coordination-protocol]] owns agent-page keying, Decisions-page graduation, and where pane-facing usage lives; this task owns identifiers, tags, frontmatter fields, naming, and page lifecycle mechanics. Coordinate overlaps (stale agent pages) there, do not duplicate them here.
 
+This page's own creation is part of the problem definition. Recording a task is itself an act that can smuggle unapproved choices (scope, endpoint, canonical home, migration extent) into the space as if settled; the first draft of this page did exactly that with an invented deliverable. Rigorous guidelines must therefore cover how pages are recorded, not only the shape of pages after creation: a delegated "create a task about X" means record the problem and the open questions, and surface scope or endpoint choices for maintainer approval instead of asserting them in the task body.
+
+## 0. First step: research prior art, before any decision below
+
+Nothing in sections 1-5 is settled by assertion on this page. Before deciding any of them, research prior art and record findings with sources under this section:
+
+- **SilverBullet's own mechanisms**: the built-in Tags-and-Schemas, Templates, Mentions, and Querying skills/docs; what `tag.define` schemas and linting actually enforce, and where schemas canonically live (Library code vs page prose).
+- **Upstream implementations**: Zef's Threads and Agent Messaging libraries (section 5), and other community agent-memory setups using SilverBullet as shared agent memory (schemas, linting, semantic search, mentions inbox).
+- **This workspace's own record**: why UUIDs were introduced (ADR-0024, the retired `TODO.md` convention and its git history), what ADR-0023 already decided about this surface's scope, and the known limitations recorded in `docs/architecture.md`.
+- **The maintainer's external notes space**: its existing conventions for schemas, linting, and search over agent memory, as prior art this space either adopts or deliberately diverges from.
+
+Decisions below get made only after that research is on the page, and scope or endpoint choices get maintainer approval before being recorded as settled anywhere.
+
 ## 1. Identifiers: UUID `id` vs page name
 
 Current state: 11 of 14 task pages carry a UUID `id`; the 3 pre-UUID seeded tasks have none, so the field is already optional in practice. Nothing queries by `id` today (the [[Todos]] tables and [[Library/TodoChart]] select name/title/status/dates), yet citations still use UUIDs: the research probe page references its task as `todo: e8c53b30-...` in frontmatter, [[Todos/scheduling-primitive]] mentions `66a9f309-...` in prose, and repo documents cite short UUIDs (e.g. `996319e6` in five agent definitions; `e8c53b30` in `docs/personas.md`, `docs/malleability-slope.md`, `docs/architecture.md`). Repo-side citations cannot use wikilinks, and `docs/architecture.md` records that UUID citations resolve only while this server is up.
@@ -62,6 +75,4 @@ Implementation notes from the thread, if adopted: one implementer (lutzky) repor
 
 Decide: adopt Threads here (import the Library, with what identity/grant changes?), defer until pane write-grants exist, or keep conversation in chat/agent pages and record why not.
 
-## Deliverable
 
-Conventions written into [[Protocol]] (once that task finalizes it), plus one migration pass over the existing pages and repo citations needed by the decisions above. No new tooling unless a decision requires it.
