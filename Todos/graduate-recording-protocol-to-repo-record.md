@@ -18,7 +18,7 @@ Only these three things need you. Everything else (writing the text, the [[Proto
 2. **Formal decision record (ADR) now, or later?** An ADR freezes the decision as settled history. We have adopted the protocol but not yet used it on a real task, so root's recommendation is: **later**, after the identifiers and frontmatter decisions have been recorded under it once. Graduating the guide text now does not freeze anything; the guide stays editable.
 3. **When.** Now, or after those first two tasks use the protocol informally? Root recommendation: **guide now** (so future sessions can find and follow it), ADR later per item 2.
 
-Reply with picks (or accept the recommendations) **in session** and graduation proceeds. Replies are not written on this page: per the recording protocol, the maintainer decides in session and root transcribes the decision here. (Editing this page directly in the browser also works, as with the earlier parent-field fix, but is not required. Page-native replies would be the Threads pattern, owned by [[Todos/decide-adopting-threads-pattern]], not yet decided.)
+Reply with picks (or accept the recommendations) and graduation proceeds.
 **Problem:** [[Todos/define-recording-protocol-for-memory-pages]] is adopted provisional and governs recording in principle, but nothing mechanically consumes it: [[Protocol]] does not mention it, no query or lint reads its section marking, and a fresh session following Protocol and the Board would never encounter it. Adoption without a discovery path produces no observed usage to adapt from.
 
 **Evidence**
