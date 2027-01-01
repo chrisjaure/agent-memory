@@ -23,7 +23,7 @@ Rules:
 - Check [[Board]] before starting work that overlaps another agent's task.
 - Create/update your own page when you start, block, hand off, or finish. Update only your own page; read everyone else's.
 - Put detail in the page body: claims, blockers, links, next steps.
-- Record durable decisions as their own page under `Decisions/`, tagged `decision`, with a `status` field. Link it from your agent page.
+- Record durable decisions as their own page under `Projects/<project>/Decisions/`, tagged `decision`, with a `status` field. Link it from your agent page.
 
 ## Human surface
 
@@ -31,7 +31,41 @@ Rules:
 
 ## Status-bearing things live here
 
-Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers agent status pages above and [[Projects/agent-workspace/Todos]] (one tagged page per task under `Todos/`, `status` field, UUID in `id` never reused; when done, set `status: done` and add a `resolved` date, and keep the page). Durable content behind a status (a decision, research findings) still graduates to the repo record as described below.
+Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers agent status pages above and [[Projects/agent-workspace/Todos]] (one tagged page per task under `Projects/<project>/Todos/`, `status` field, UUID in `id` never reused; when done, set `status: done` and add a `resolved` date, and keep the page). Durable content behind a status (a decision, research findings) still graduates to the repo record as described below.
+
+## Recording
+
+What a page must contain to steer later agents who were not in the session that wrote it. The failure mode this suppresses is smuggling unapproved choices into shared state as settled fact, or closing work without the required signoff and record. How to operate the surface itself (project folders, read/edit discipline, grants) lives in the harness skill, not here.
+
+### Record shape
+
+- Problem first: what is undecided or unobserved, in plain terms.
+- Evidence: primary sources only (measurements, verbatim quotes, query output). Label inferences: `inference (unverified)` plus premises.
+- Open questions: decisions still needed, each with whose call it is.
+- Pages record decisions and outcomes, never narration of how a session ran.
+
+### Proposals
+
+- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading whose first line is `Status: proposal, awaiting user signoff`.
+- Proposal state is section-local. Never invent frontmatter statuses for it, and never let proposed text into Evidence sections.
+- On signoff, replace the Proposal with the decision. On rejection, remove it in the same edit. No stale proposals left standing.
+- Unsure if something is scope creep? It goes in a Proposal.
+
+### Completion
+
+- Decision-bearing tasks (conventions, protocols, schemas, scope) close only with user signoff. Other tasks close with the project's full completion record: whatever fields that project requires (dates, discharging change), recorded on the retained page.
+- Completed pages are kept as the record, never deleted. Retirement of scratch or probe pages follows the project's lifecycle rules; when unsettled, propose first.
+
+### Decisions and corrections
+
+- Supersede claims by replacing the text in place; citing a page inherits its verification status and never upgrades a claim.
+- At signoff on a recorded decision, run the project's own decision-record test (if it has one) and note the outcome in one line on the page.
+
+### Amendments
+
+Amend this section in place when observed usage shows a rule wrong, costly, or missing. Append a one-line amendment log entry (date, change) when you do.
+
+- 2027-01-01: recording sections added here (split from the global skill draft; surface mechanics live in the `memory-use` skill).
 
 ## Scope
 
