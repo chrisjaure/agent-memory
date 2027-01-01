@@ -13,5 +13,5 @@ updated: 2026-12-31
 - Write/search/query paths verified live earlier; chart on Todos.
 - Tracked seed template created (silverbullet/seed/); seed_space prefers it, shellcheck clean.
 - Git cycle proven in space: plug commits creates/updates/deletes (~1 min cadence) and pushes; committed bogus edit reverted via git revert, verified via MCP read.
-- Two-writer test FAILED as-is: worker pane has no codemode tool; researcher pane has codemode but no memory namespace (no definition names memory in subagent.mcp). Fix belongs to definition migration.
-- Next: fresh-bootstrap proof (move data/space aside, recreate from seed), then definition migration + retest.
+- Two-writer test PASSES after definition grants: all six agents name memory in subagent.mcp plus named mcp__memory__* tools (worker read/search/write/edit; all others read/search only). Fresh worker/researcher/architect/reviewer panes verified; panes with empty mcp list get no codemode at all, which was the hidden gate.
+- Next: fresh-bootstrap proof (move data/space aside, recreate from seed), then PR/ADR lane.
