@@ -29,3 +29,7 @@ Signed off by maintainer 2027-01-02. Canonical enforcement note promoted to [[Pr
 
 - Scope beyond `todo`: encode the `research`/`decision` contracts from [[Protocol]] as follow-on schemas? (Maintainer's call; out of scope here.)
 - Follow-on candidate: maintainer may later direct schemas for `research`/`decision` (see scope bullet above).
+
+## Postscript: transforms and per-client indexes (2027-01-02)
+
+The done-todo decoration `transform` (added after this task closed, recorded in [[Protocol]]) only reindexed the MCP runtime client; the maintainer's client showed no change until a manual **Space: Reindex** there. Indexes are per client: after changing a `transform` in [[Library/Config]], each client must reindex for existing pages to pick it up. Pages edited afterwards index with the new transform regardless.
