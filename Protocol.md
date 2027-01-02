@@ -42,7 +42,7 @@ What a page must contain to steer later agents who were not in the session that 
 
 ### Proposals
 
-- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading (the heading itself marks the text unapproved; no status attribute is needed there). Adopted-for-trial sections are marked by an inline attribute in the heading line (`[sectionStatus: provisional]`); never by a prose status line.
+- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading (the heading itself marks the text unapproved; no status attribute is needed there). Provisional decisions in permanent documentation are marked by an inline attribute in the heading line (`[decision: provisional]`); this marker is for permanent documentation only, not task logs or research pages (their `Proposal`/`Decision` headings carry the status themselves); never by a prose status line.
 - Proposal state is section-local. Never invent frontmatter statuses for it, and never let proposed text into Evidence sections.
 - On signoff, replace the Proposal with the decision. On rejection, remove it in the same edit. No stale proposals left standing.
 - Unsure if something is scope creep? It goes in a Proposal.
@@ -68,8 +68,9 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 - 2027-01-01: section status marker formalized as an inline attribute (`[status: proposal]` / `[status: provisional]`) replacing prose status lines, for a consistent marker (maintainer preference).
 - 2027-01-01: marker field renamed to `[sectionStatus: proposal]` / `[sectionStatus: provisional]`: an inline attribute named `status` merges into the page index and overrode a todo page's frontmatter `status: done` (measured live; the page re-queried as `provisional`).
 - 2027-01-01: `[sectionStatus: proposal]` dropped as redundant: a `Proposal` heading already marks its text unapproved (maintainer direction); the attribute remains only for provisional sections.
+- 2027-01-01: marker renamed to `[decision: provisional]` and restricted to permanent documentation (maintainer direction); task logs and research pages do not carry it, their `Proposal`/`Decision` headings mark status themselves.
 
-## Page tags [sectionStatus: provisional]
+## Page tags [decision: provisional]
 
 Adopted 2027-01-01 for trial in practice: amend this section in place when observed usage shows a rule wrong, costly, or missing. Rationale and trial tracking: [[Projects/agent-workspace/Todos/decide-tag-taxonomy-folder-vs-tag]]. Review triggers: the first new tag created under these rules, any tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite.
 
@@ -83,5 +84,6 @@ Adopted 2027-01-01 for trial in practice: amend this section in place when obser
 ## Scope
 
 Experiment only, for this repo. Short-lived scratch lives in chat; anything another agent or the human needs later belongs here.
+
 
 

@@ -28,7 +28,7 @@ Stigmergic traces do not expire on their own: a stale "active" or "open" page ke
 - Freshness today: Board orders agent pages by `updated` descending and shows the date; Todos lines show `opened` (open/in-progress) or `resolved` (done). No view flags age, hides stale rows, or expires anything.
 - No `Scratch/` pages and no probe pages currently exist. Protocol currently says scratch/probe retirement follows lifecycle rules and, when unsettled, to propose first: this slice is where that gets settled.
 - Rename probe (earlier slice): no mechanism rewrites wikilinks, and folder moves break inbound links. An archive-folder presentation for done tasks would need page moves, so display-side capping is the cheaper mechanism.
-- Field-collision evidence (2027-01-01): an inline attribute named `status` merged into the page index and overrode a todo page's frontmatter `status: done` until renamed `sectionStatus`. Inline attributes and frontmatter share the page object field space.
+- Field-collision evidence (2027-01-01): an inline attribute named `status` merged into the page index and overrode a todo page's frontmatter `status: done` until the marker was renamed (see [[Protocol]] amendments). Inline attributes and frontmatter share the page object field space.
 
 ## Proposal
 
@@ -45,4 +45,5 @@ Presenter: root session, 2027-01-01. Awaiting maintainer signoff; nothing below 
 Adoption at signoff, in one sweep: promote the settled rules to [[Protocol]] as canonical text (this page keeps the rationale and points there); cap the Done display in `Library/Todo Index` and the Todos page; rewrite `Agents/root` to current-truth form. Out of scope here: agent keying, Decisions graduation, claim owner/keying/expiry (all [[Projects/agent-workspace/Todos/finalize-coordination-protocol]]).
 
 Open parameters for signoff: Done cap value (10 proposed); idle vs done boundary for a finished pane (rule 4 as drafted); whether Board should flag `active` pages whose `updated` is older than a threshold (proposed: no, rule 5).
+
 
