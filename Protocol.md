@@ -3,31 +3,13 @@
 
 This space has two jobs: agents coordinate and persist state here, and humans read a rendered board here instead of raw session output.
 
-## Agent status pages
-
-One page per agent instance under `Agents/`, tagged `agent`:
-
-| Field     | Meaning                                 |
-| --------- | --------------------------------------- |
-| `agent`   | Role (root, advisor, worker, ...)       |
-| `status`  | active, blocked, idle, or done          |
-| `task`    | One line: what this agent is doing now  |
-| `updated` | Date the page last changed (YYYY-MM-DD) |
-
-Rules:
-
-- Check [[Board]] before starting work that overlaps another agent's task.
-- Create/update your own page when you start, block, hand off, or finish. Update only your own page; read everyone else's.
-- Put detail in the page body: claims, blockers, links, next steps.
-- Record durable decisions as their own page under `Projects/<project>/Decisions/`, tagged `decision`, with a `status` field. Link it from your agent page.
-
 ## Human surface
 
-[[Board]] is the presentation surface: live query tables over the agent and decision pages, no hand editing. If a claim matters, it belongs on a page the board queries, not in chat.
+[[Board]] is the presentation surface: live query tables over decision pages, no hand editing. If a decision matters, it belongs on a page the board queries, not in chat.
 
 ## Status-bearing things live here
 
-Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers agent status pages above and [[Projects/agent-workspace/Todos]] (one tagged page per task under `Projects/<project>/Todos/`, `status` field, UUID in `id` never reused; when done, set `status: done` and add a `resolved` date, and keep the page). Durable content behind a status (a decision, research findings) still graduates to the repo record as described below.
+Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers [[Projects/agent-workspace/Todos]] (one tagged page per task under `Projects/<project>/Todos/`, `status` field, UUID in `id` never reused; when done, set `status: done` and add a `resolved` date, and keep the page). Record durable decisions as their own page under `Projects/<project>/Decisions/`, tagged `decision`, with a `status` field. Durable content behind a status (a decision, research findings) still graduates to the repo record as described below.
 
 ## Recording
 
@@ -69,6 +51,7 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 - 2027-01-01: marker field renamed to `[sectionStatus: proposal]` / `[sectionStatus: provisional]`: an inline attribute named `status` merges into the page index and overrode a todo page's frontmatter `status: done` (measured live; the page re-queried as `provisional`).
 - 2027-01-01: `[sectionStatus: proposal]` dropped as redundant: a `Proposal` heading already marks its text unapproved (maintainer direction); the attribute remains only for provisional sections.
 - 2027-01-01: marker renamed to `[decision: provisional]` and restricted to permanent documentation (maintainer direction); task logs and research pages do not carry it, their `Proposal`/`Decision` headings mark status themselves.
+- 2027-01-01: agent status page system removed by maintainer direction (never signed off); nothing replaces it. Agent pages deleted, Board/index agent sections removed, `agent` type tag retired.
 
 ## Page tags [decision: provisional]
 
@@ -76,7 +59,7 @@ Adopted 2027-01-01 for trial in practice: amend this section in place when obser
 
 - Folder and tag have different jobs; neither alone is the type system. The folder is the page's one location (Space Tree navigation, project ownership, path identity); the tag is machine classification for membership queries across folders and projects. For authored content pages the two must agree (a `todo`-tagged page lives under its project's `Todos/`); disagreement is a defect to repair, because views read tags and the tree reads location.
 - Tags emerge from use, then get formalized. A tag may be introduced when a real distinction is needed for an actual page; it earns permanence when a second instance or a query consumer appears. Pre-creating tags ahead of use is rejected. Creating tags is proposal-gated under Recording above.
-- Type tags (`todo`, `agent`, `research`, `decision`) exist because live views query them. A tag whose consumers disappear gets retired.
+- Type tags (`todo`, `research`, `decision`) exist because live views query them. A tag whose consumers disappear gets retired.
 - Do not tag specific singleton pages that have stable names. Untagged is valid for landing and human pages and for `Library/` executable pages.
 - State lives in status fields, not ad hoc tags. Multiple tags on one page only when each tag independently passes the emergence rule for that page.
 - Formalize in levels: tag first, frontmatter fields only when a query demonstrably needs to filter, group, or sort by an attribute, tag schemas last only on observed invalid values or a concrete validation payoff.
@@ -84,6 +67,7 @@ Adopted 2027-01-01 for trial in practice: amend this section in place when obser
 ## Scope
 
 Experiment only, for this repo. Short-lived scratch lives in chat; anything another agent or the human needs later belongs here.
+
 
 
 
