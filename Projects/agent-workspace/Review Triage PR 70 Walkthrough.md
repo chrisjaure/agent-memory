@@ -36,6 +36,7 @@ Two ideas carry the design:
 | 4 | `960d1d2` feat(skill): dispatch skill | SKILL.md: the procedure a root agent follows to run all of it | The actual new product surface |
 | 5 | `756ab3f` merge main into branch | Housekeeping merge after `main` moved | Nothing semantic; CI re-ran green after it |
 | 6 | `1e838f5` feat(skill): pin classifier call | Decision model made concrete: codemode classify snippet in SKILL.md step 4, agent reasoning over the pack forbidden | Added on maintainer review direction (classifier chosen because its tokens cost far less than agent tokens) |
+| 7 | `3249491` feat(skill): direct script calls | Snippet runs sensor+packer via `tools.bash` inside codemode; temp files and `cat` gone | Maintainer review simplification; packed diff still never leaves the sandbox |
 
 ## File map, grouped by job
 
