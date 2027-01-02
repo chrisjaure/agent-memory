@@ -25,6 +25,19 @@ tag.define {
     },
     required = {"status", "opened"},
   },
+  -- Done todos get a check icon everywhere pages are linked/picked, a
+  -- todo-done body/link class, and are hidden from the Space Tree
+  -- (still reachable via picker, search, and links; dimmed under All).
+  transform = function(o)
+    if o.status == "done" then
+      o.pageDecoration = {
+        icon = "check",
+        cssClasses = {"todo-done"},
+        tree = {hide = true},
+      }
+    end
+    return o
+  end,
   validate = function(o)
     if o.status == "done" and o.resolved == nil then
       return "resolved is required when status is done"
