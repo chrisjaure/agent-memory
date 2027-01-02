@@ -6,3 +6,4 @@ The order of the space tree. Drag rows in the tree to change it, or edit this li
 * Library
 * Projects
 * Resources
+* Scratch [tree: hidden]
