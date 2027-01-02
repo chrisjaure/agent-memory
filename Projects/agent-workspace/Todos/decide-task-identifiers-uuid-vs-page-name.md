@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: in-progress
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
 
@@ -32,7 +33,7 @@ Recorded 2027-01-01.
 
 ## Decision: drop `id`; page path is the identifier
 
-Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until observed usage; maintainer decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]). Adoption executed 2027-01-01: space `id` strip done; repo citations in [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67); this page flips to done when the PR merges.
+Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until observed usage; maintainer decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]). Adoption executed 2027-01-01: space `id` strip done; repo citations in [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67).
 
 - No `id` field on new task pages.
 - In-space references are wikilinks using the full page path.
@@ -41,3 +42,7 @@ Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until
 - The sweep includes accepted ADRs (ADR-0003 citing [[Projects/agent-workspace/Todos/better-permission-system]], ADR-0006 citing [[Projects/agent-workspace/Todos/agent-effort-control]]) and dated research snapshots: link-only replacements of UUID citations with page paths, no finding or decision text changed. Maintainer granted PR permission for the ADR updates on 2027-01-01. `docs/architecture.md` line 70 (the server-down resolution caveat) is deleted in the sweep, since no citation depends on UUID resolution anymore.
 - Rationale: `id` has no query job today; the page path is self-describing outside the space, where a UUID is opaque and server-dependent; rename risk is controlled by the proposal gate plus the copy-rewrite-delete migration practice.
 - Cost accepted: a rename silently breaks plain-text repo citations (no dangling-link detection outside the space). Mitigation is the proposal gate and a repository-wide search at rename time, as already practiced during the 2027-01-01 migration.
+
+## Resolution
+
+Resolved 2027-01-01. Discharging change: [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67) merged (agent-workspace), carrying the repo citation replacements. Space-side adoption executed the same day: `id` stripped from all task pages, in-space UUID references converted to wikilinks, research `todo:` reference converted to a `task:` wikilink.

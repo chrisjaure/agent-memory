@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: in-progress
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
 
@@ -31,7 +32,7 @@ Recorded 2027-01-01.
 
 ## Decision: per-type frontmatter contract, no `title`
 
-Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until observed usage; maintainer decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]). Adoption executed 2027-01-01: space `title` strip, view updates, and `in-progress` claim state done; repo side in [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67); this page flips to done when the PR merges.
+Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until observed usage; maintainer decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]). Adoption executed 2027-01-01: space `title` strip, view updates, and `in-progress` claim state done; repo side in [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67).
 
 - **todo**: `tags: [todo]`, `status: open | in-progress | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested). No `title`, no `id` (pending [[Projects/agent-workspace/Todos/decide-task-identifiers-uuid-vs-page-name]]). `in-progress` is the claim state: an agent session flips `open` to `in-progress` when it starts work. Who holds the claim (owner field, keying, expiry) is not defined here; it belongs to [[Projects/agent-workspace/Todos/finalize-coordination-protocol]], which already owns claim location and fields.
 - **research**: `tags: [research]`, `status: active | done`, `started` (date), `task` (quoted wikilink to its todo, replacing UUID references).
@@ -40,3 +41,7 @@ Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until
 - **`status` enums are normative per type**, documented in the per-project section of [[Protocol]], not illustrative. Encoding them as executable `tag.define` schemas is the conditional follow-on slice named above.
 - **Date semantics:** `opened`/`started` are semantic creation dates in this space and survive clone checkout; that is why they stay frontmatter despite built-ins existing.
 - **Link policy:** in-space references are wikilinks (frontmatter wikilink fields quoted); repo paths are plain text naming the repo and path; new in-space writing does not use repo-relative Markdown links. Imported bodies keep their links until touched.
+
+## Resolution
+
+Resolved 2027-01-01. Discharging change: [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67) merged (agent-workspace), carrying the repo citation replacements for the `title` removal. Space-side adoption executed the same day: `title` stripped from all todo pages, Todos/TodoChart views switched to name-derived labels, `in-progress` claim state added to the Todos views.
