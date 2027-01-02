@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: in-progress
+status: done
 opened: 2026-12-25
+resolved: 2027-01-02
 ---
 
 # Adaptive PR review triage as a real subsystem
@@ -24,4 +25,10 @@ When picked up, build it as a subsystem, not a script pile: (1) a root-invoked s
 ---
 
 Imported verbatim from `TODO.md` on 2026-12-31. Repo-relative links in the body refer to the agent-workspace repo, not this space.
+
+## Outcome (2027-01-02)
+
+- PR #70 merged (merge commit eb28617). Skill lives project-local at `.pi/skills/review-triage/`; ADR-0025 (`docs/adr/0025-adaptive-pr-review-triage.md`) is the canonical record.
+- Later maintainer decisions supersede the Decision section above where they conflict: placement is project-local `.pi/skills` (not global `pi/skills`); effectiveness is monitored by built-in run logging (override counts in every report), replacing the calibration gate and any preset bars; a tier0 verdict may dispatch no lanes, with manual force-tier/dispatch always available.
+- Deferred follow-ups (in ADR-0025): historical routing signals; externalizing taxonomy/lane bindings into repo config for a generic global skill.
 
