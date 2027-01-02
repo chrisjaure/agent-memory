@@ -54,6 +54,7 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 - 2027-01-01: Protocol finalized by maintainer signoff: Decisions graduation rule stated, Scope rewritten as the shared multi-project space, stale UUID sentence replaced, and Identifiers / Page frontmatter / Page naming canonical sections added (graduate-rigor-decisions discharged).
 - 2027-01-02: maintainer direction: research findings no longer graduate to repo records; they live as Research pages here (status open/archived), and the researcher subagent saves reports directly to this space.
 - 2027-01-02: Page frontmatter research enum corrected to `open | archived` (stale `active | done` after the research-home move; architect review on PR #71).
+- 2027-01-02: Research contract encoded as a lint-only tag schema in [[Library/Config]] (maintainer chose lint + archived decoration over lint alone; no `mustValidate`, mirroring todo).
 - 2027-01-01: agent status page system removed by maintainer direction (never signed off); nothing replaces it. Agent pages deleted, Board/index agent sections removed, `agent` type tag retired.
 - 2027-01-01: claim discipline defined for `in-progress` (root/maintainer claims, manual reset on abandonment, not a lock or lease; [[Projects/agent-workspace/Todos/define-task-allocation-claim-discipline]]).
 
@@ -79,7 +80,7 @@ Adopted 2027-01-01 for trial in practice: amend this section in place when obser
 Per-type contracts. Status enums are normative here, not illustrative.
 
 - **todo**: `tags: [todo]`, `status: open | in-progress | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested). `in-progress` is the claim state, set on allocation by root or maintainer and reset to `open` on abandonment by the claimer or maintainer; it is not a lock or lease. The todo contract is encoded as a lint-only tag schema in [[Library/Config]] (no `mustValidate`): violations surface as lint warnings without dropping pages from index-backed views. Done todos also carry a `check` icon decoration, a `todo-done` class, and `tree.hide` via the same definition's `transform` (still reachable via picker, search, and links; dimmed under the tree's All segment).
-- **research**: `tags: [research]`, `status: open | archived`, `started` (date), `resolved` (date, required exactly when `status: archived`), `task` (quoted wikilink to its todo).
+- **research**: `tags: [research]`, `status: open | archived`, `started` (date), `resolved` (date, required exactly when `status: archived`), `task` (quoted wikilink to its todo). The contract is encoded as a lint-only tag schema in [[Library/Config]] (no `mustValidate`), which also decorates archived pages with an archive icon; archived pages stay in the tree.
 - **decision**: `tags: [decision]`, `status` field; `accepted` once the page is a graduated pointer (see Status-bearing things above).
 - Dates `opened`/`started` are semantic and survive clone checkout; built-in timestamps reset on checkout and do not replace them.
 - Link policy: in-space references are wikilinks, quoted in frontmatter; repo paths outside the space follow Identifiers above.

@@ -48,6 +48,45 @@ tag.define {
     return nil
   end,
 }
+
+-- Encode the research contract from [[Protocol]] (Page frontmatter) as a
+-- linted tag schema, same posture as todo above: no mustValidate, so a
+-- non-conforming research page warns instead of dropping out of the
+-- index-backed Research views.
+tag.define {
+  name = "research",
+  schema = {
+    type = "object",
+    properties = {
+      status = schema.enum({"open", "archived"}),
+      started = schema.date(),
+      resolved = schema.date(),
+      task = schema.ref("todo"),
+    },
+    required = {"status", "started"},
+  },
+  -- Archived research gets an archive icon and class everywhere pages
+  -- are linked/picked; pages stay in the tree (the Research landing
+  -- view is status-grouped, not status-hidden).
+  transform = function(o)
+    if o.status == "archived" then
+      o.pageDecoration = {
+        icon = "archive",
+        cssClasses = {"research-archived"},
+      }
+    end
+    return o
+  end,
+  validate = function(o)
+    if o.status == "archived" and o.resolved == nil then
+      return "resolved is required when status is archived"
+    end
+    if o.status ~= "archived" and o.resolved ~= nil then
+      return "resolved must be absent unless status is archived"
+    end
+    return nil
+  end,
+}
 ```
 
 ## Managed by the Workbench
