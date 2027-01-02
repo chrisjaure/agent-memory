@@ -19,6 +19,7 @@ When picked up, build it as a subsystem, not a script pile: (1) a root-invoked s
 - Placement: self-contained skill (code, taxonomy, tests, procedure colocated) for cohesion, not portability; ADR records the decision.
 - Scope this slice: ADR + salvaged core (signals + merge) in the skill + dispatch skill; calibration study is a later slice, with the gate recorded in the ADR as the flip condition for model-invocable/routine use.
 - Signal additions from sources review: automated-gates inventory, BLOCK depth for red gates/exposed secrets, per-reviewer focus lists, reversibility dimension.
+- Subsystem slice landed as PR #70 (ADR-0025 draft in-branch, stamp at merge). Calibration study remains a later slice and gates model-invoked use.
 
 ---
 
