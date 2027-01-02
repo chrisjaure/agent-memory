@@ -11,7 +11,7 @@ parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 
 Depends on both research slices: [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]] and [[Projects/agent-workspace/Todos/research-upstream-prior-art-for-rigor]].
 
-Current state: 11 of 14 task pages carry a UUID `id`; the 3 pre-UUID seeded tasks have none, so the field is already optional in practice. Nothing queries by `id` today (the [[Projects/agent-workspace/Todos]] tables and [[Library/TodoChart]] select name/title/status/dates), yet citations still use UUIDs: the research probe page references its task as `todo: e8c53b30-...` in frontmatter, [[Projects/agent-workspace/Todos/scheduling-primitive]] mentions `66a9f309-...` in prose, and repo documents cite short UUIDs (e.g. [[Projects/agent-workspace/Todos/agent-effort-control]] in five agent definitions; [[Projects/agent-workspace/Todos/adopt-knowledge-surface]] in `docs/personas.md`, `docs/malleability-slope.md`, `docs/architecture.md`). Repo-side citations cannot use wikilinks, and `docs/architecture.md` records that UUID citations resolve only while this server is up. Upstream prior art (Threads) identifies pages by dated slug name, with no UUIDs.
+Current state: 11 of 14 task pages carry a UUID `id`; the 3 pre-UUID seeded tasks have none, so the field is already optional in practice. Nothing queries by `id` today (the [[Projects/agent-workspace/Todos]] tables and [[Library/Todo chart]] select name/title/status/dates), yet citations still use UUIDs: the research probe page references its task as `todo: e8c53b30-...` in frontmatter, [[Projects/agent-workspace/Todos/scheduling-primitive]] mentions `66a9f309-...` in prose, and repo documents cite short UUIDs (e.g. [[Projects/agent-workspace/Todos/agent-effort-control]] in five agent definitions; [[Projects/agent-workspace/Todos/adopt-knowledge-surface]] in `docs/personas.md`, `docs/malleability-slope.md`, `docs/architecture.md`). Repo-side citations cannot use wikilinks, and `docs/architecture.md` records that UUID citations resolve only while this server is up. Upstream prior art (Threads) identifies pages by dated slug name, with no UUIDs.
 
 Decide:
 
@@ -25,7 +25,7 @@ Out of scope here: executing any repo citation sweep (a follow-on slice created 
 
 Recorded 2027-01-01.
 
-- Nothing queries by `id`: the [[Projects/agent-workspace/Todos]] tables and [[Library/TodoChart]] select name/title/status/dates. The field is already optional in practice (3 of 14 task pages have none).
+- Nothing queries by `id`: the [[Projects/agent-workspace/Todos]] tables and [[Library/Todo chart]] select name/title/status/dates. The field is already optional in practice (3 of 14 task pages have none).
 - Repo-side UUID citations verified 2027-01-01 by repository search: [[Projects/agent-workspace/Todos/agent-effort-control]] appears once in each of five agent definitions (`agents/{architect,comment-sicko,researcher,reviewer,worker}/AGENT.md`); [[Projects/agent-workspace/Todos/adopt-knowledge-surface]] is cited in `docs/personas.md` and `docs/malleability-slope.md`; [[Projects/agent-workspace/Todos/teach-in-layers]] in `docs/personas.md`. These resolve only while this server is up, and are opaque to a reader without the space open (recorded in `docs/architecture.md`).
 - Rename behavior (probe slice, 2027-01-01): no mechanism (MCP edit/write, space Lua, filesystem move) rewrites wikilinks on rename; moves are copy + link-rewrite + delete. Renaming/migrating pages is now proposal-gated ([[Protocol]], Proposals), so renames are deliberate events, not casual ones.
 - Upstream prior art: Threads identify pages by dated slug name, no UUIDs ([[Projects/agent-workspace/Todos/decide-adopting-threads-pattern]]).
@@ -46,3 +46,4 @@ Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until
 ## Resolution
 
 Resolved 2027-01-01. Discharging change: [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67) merged (agent-workspace), carrying the repo citation replacements. Space-side adoption executed the same day: `id` stripped from all task pages, in-space UUID references converted to wikilinks, research `todo:` reference converted to a `task:` wikilink.
+
