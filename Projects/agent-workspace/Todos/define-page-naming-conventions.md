@@ -23,16 +23,14 @@ Out of scope: renaming existing pages (execution follows the decision as its own
 
 Status: proposal, awaiting maintainer signoff
 
-Naming rules by folder (existing conforming pages keep their names; no renames follow from this decision alone):
 
-- **Identity:** the full page path is the identifier (settled by [[Projects/agent-workspace/Todos/decide-task-identifiers-uuid-vs-page-name]]), so names are chosen once; a rename is a migration, not an edit.
-- **Project segment:** `Projects/<project>/` uses a kebab-case project name, defaulting to the repo directory basename where no project folder already establishes a name.
-- **Todos:** `Todos/<kebab-case-slug>`, no date prefix and no capitalization. Dates live in frontmatter (`opened`/`resolved`), and views sort and group by fields, so the name only needs to say what the work is. All 26 current task pages already conform.
-- **Research and Decisions:** `<YYYY-MM-DD>-<kebab-case-slug>` (creation date by convention). These folders hold dated records browsed chronologically, so the prefix earns its place there even though fields also carry dates. Both current pages already conform.
-- **Folder index pages** are named after their folder (`Todos`, `Research`); the space landing page stays `index`.
-- **Shared root pages** grandfather current forms (`Board`, `Protocol`, `index`, `AI Resources`). New root pages are rare (project folders are the default) and take Title Case human-readable names.
-- **Library/** executable pages grandfather the TitleCase-concatenated names (`TodoChart`, `TodoIndex`); system pages under `Library/Std/` are untouched. New Library pages follow the existing TitleCase-concatenated form.
-- **Agents/:** no naming rule yet. Keying is being redesigned under [[Projects/agent-workspace/Todos/finalize-coordination-protocol]], and a naming rule here would pre-judge it.
+Naming rules (three, applied in order; the first two are special cases of the default):
+
+1. **Chronological record folders** (`Research/`, `Decisions/`, and `Threads/` if adopted): `<YYYY-MM-DD>-<kebab-case-slug>` using the creation date. These folders are browsed as a log, and folder listings sort alphabetically, so the prefix is what makes a listing chronological. Both current record pages already conform.
+2. **Work-item pages** (`Todos/`): `<kebab-case-slug>`, no date prefix. Task slugs function as identifiers: they are wikilink targets, parent-link values, and repo citation paths, and views group and sort by fields rather than by name. All 26 current task pages already conform.
+3. **Default, all other pages:** Sentence Case human-readable names: first word capitalized, subsequent words lowercase unless proper nouns or acronyms. Examples: `Board`, `Protocol`, `AI Resources`, `Getting started with memory`. This covers shared root pages, per-project pages like `Projects/<project>/Board`, and new `Library/` pages (page name is for humans; Lua function names inside stay camelCase). The project segment itself stays kebab-case (`agent-workspace`), matching the repo basename by default.
+
+Grandfathered, no style-only renames: the landing page `index` (SilverBullet convention), existing `Library/` executable pages `TodoChart` and `TodoIndex`, and folder index pages named after their folder (`Todos`, `Research`). `Agents/` pages get no rule yet: keying is being redesigned under [[Projects/agent-workspace/Todos/finalize-coordination-protocol]], and a naming rule would pre-judge it.
 
 Rename procedure (renames are proposal-gated under Protocol#Recording):
 
