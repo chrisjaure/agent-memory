@@ -67,9 +67,7 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 - 2027-01-01: maintainer direction: future decision slices promote canonical text to a permanent home at signoff, not only record it on the todo page (naming slice was the motivating case).
 - 2027-01-01: section status marker formalized as an inline attribute (`[status: proposal]` / `[status: provisional]`) replacing prose status lines, for a consistent marker (maintainer preference).
 
-## Page tags
-
-[status: provisional]
+## Page tags [status: provisional]
 
 Adopted 2027-01-01 for trial in practice: amend this section in place when observed usage shows a rule wrong, costly, or missing. Rationale and trial tracking: [[Projects/agent-workspace/Todos/decide-tag-taxonomy-folder-vs-tag]]. Review triggers: the first new tag created under these rules, any tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite.
 
