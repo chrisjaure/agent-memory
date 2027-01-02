@@ -15,6 +15,6 @@ ${query[[from p = index.pages("decision") order by p.name desc limit 5 select {D
 
 ## About this space
 
-- Isolated experiment instance for this repo only: own container, own data, bound to 127.0.0.1:3001, managed by `mise run silverbullet` (`surfaces/silverbullet/silverbullet.sh`).
+- Repo-local instance of the shared coordination space (every project under `Projects/<project>/`; see [[Protocol]] Scope): own container, own data, bound to 127.0.0.1:3001, managed by `mise run silverbullet` (`surfaces/silverbullet/silverbullet.sh`).
 - Durable decisions get a page under `Projects/<project>/Decisions/`. See [[Protocol]].
 
