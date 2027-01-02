@@ -37,6 +37,7 @@ Two ideas carry the design:
 | 5 | `756ab3f` merge main into branch | Housekeeping merge after `main` moved | Nothing semantic; CI re-ran green after it |
 | 6 | `1e838f5` feat(skill): pin classifier call | Decision model made concrete: codemode classify snippet in SKILL.md step 4, agent reasoning over the pack forbidden | Added on maintainer review direction (classifier chosen because its tokens cost far less than agent tokens) |
 | 7 | `3249491` feat(skill): direct script calls | Snippet runs sensor+packer via `tools.bash` inside codemode; temp files and `cat` gone | Maintainer review simplification; packed diff still never leaves the sandbox |
+| 8 | `71e2e5d` test(skill): drop tautological contract test | Removes `skill-contract.test.ts` (4 tests asserting SKILL.md contains strings written with it) | Maintainer review: passed by construction, could not catch behavior drift |
 
 ## File map, grouped by job
 
@@ -59,7 +60,7 @@ Two ideas carry the design:
 4. **Gates before model.** The skill inventories automated gates and secret-scans added lines *before* any packed diff reaches a model; a red gate or exposed secret BLOCKs dispatch. Missing gates do not block; they are recorded as unverified coverage.
 5. **Merge-base pinning.** The caller computes the merge-base explicitly, so a branch behind its base never diffs endpoint-to-endpoint (reverse-noise bug class in the experiment's CLI range mode).
 6. **Human force-tier beats everything**, and is sourced only from the invocation text.
-7. **The decision model is the classifier, never the agent** (commit 6). The codemode snippet reads the pack inside the sandbox and returns only the verdict JSON, so the packed diff never enters the deciding agent's context. Classifier failure merges floor-only and records the model as unavailable; a contract test (`skill-contract.test.ts`) guards both the pin and the prohibition.
+7. **The decision model is the classifier, never the agent** (commit 6). The codemode snippet reads the pack inside the sandbox and returns only the verdict JSON, so the packed diff never enters the deciding agent's context. Classifier failure merges floor-only and records the model as unavailable. (A prose-matching contract test briefly guarded this and was removed on maintainer review as tautological: commit `71e2e5d`.)
 
 ## What the advisor review changed (commit 3)
 
