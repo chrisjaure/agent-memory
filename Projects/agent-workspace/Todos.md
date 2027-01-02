@@ -1,7 +1,3 @@
----
-tags:
-  - todo-index
----
 
 # Todos
 
@@ -24,3 +20,4 @@ ${todoGroupedList("open")}
 Seeded from `TODO.md` git history (entries removed from that file when resolved); pages are retained here as the record.
 
 ${todoGroupedList("done")}
+

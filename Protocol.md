@@ -1,7 +1,3 @@
----
-tags:
-  - protocol
----
 
 # Coordination protocol
 
@@ -70,7 +66,20 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 - 2027-01-01: review trigger (a) fired (first two decision slices signed off and recorded under this protocol: task identifiers, frontmatter contract); no amendment needed, no misfires observed.
 - 2027-01-01: maintainer direction: future decision slices promote canonical text to a permanent home at signoff, not only record it on the todo page (naming slice was the motivating case).
 
+## Page tags
+
+Provisional, adopted 2027-01-01 for trial in practice: amend this section in place when observed usage shows a rule wrong, costly, or missing. Rationale and trial tracking: [[Projects/agent-workspace/Todos/decide-tag-taxonomy-folder-vs-tag]]. Review triggers: the first new tag created under these rules, any tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite.
+
+- Folder and tag have different jobs; neither alone is the type system. The folder is the page's one location (Space Tree navigation, project ownership, path identity); the tag is machine classification for membership queries across folders and projects. For authored content pages the two must agree (a `todo`-tagged page lives under its project's `Todos/`); disagreement is a defect to repair, because views read tags and the tree reads location.
+- Tags emerge from use, then get formalized. A tag may be introduced when a real distinction is needed for an actual page; it earns permanence when a second instance or a query consumer appears. Pre-creating tags ahead of use is rejected. Creating tags is proposal-gated under Recording above.
+- Type tags (`todo`, `agent`, `research`, `decision`) exist because live views query them. A tag whose consumers disappear gets retired.
+- Do not tag specific singleton pages that have stable names. Untagged is valid for landing and human pages and for `Library/` executable pages.
+- State lives in status fields, not ad hoc tags. Multiple tags on one page only when each tag independently passes the emergence rule for that page.
+- Formalize in levels: tag first, frontmatter fields only when a query demonstrably needs to filter, group, or sort by an attribute, tag schemas last only on observed invalid values or a concrete validation payoff.
+
 ## Scope
 
 Experiment only, for this repo. Short-lived scratch lives in chat; anything another agent or the human needs later belongs here.
+
+
 

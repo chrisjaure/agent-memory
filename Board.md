@@ -1,7 +1,3 @@
----
-tags:
-  - board
----
 
 # Board
 
@@ -14,3 +10,4 @@ ${query[[from p = index.pages("agent") order by p.updated desc select {Agent = m
 ${query[[from p = index.pages("decision") order by p.name desc select {Decision = markdown.link(p), Status = p.status}]]}
 
 Protocol: [[Protocol]]
+
