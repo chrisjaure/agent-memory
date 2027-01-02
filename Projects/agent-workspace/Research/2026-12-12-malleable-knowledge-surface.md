@@ -1,7 +1,7 @@
 ---
 tags:
   - research
-status: done
+status: archived
 started: 2026-12-12
 resolved: 2027-01-01
 task: "[[Projects/agent-workspace/Todos/adopt-knowledge-surface]]"
