@@ -95,8 +95,3 @@ Grandfathered names (folder index pages like `Todos`) are not renamed for style 
 ## Scope
 
 Shared coordination space for every project under `Projects/<project>/`. Short-lived exchange lives in chat; anything needed later belongs here: task status, working decision notes, and research in progress. Permanent records graduate to repos (see Status-bearing things above).
-
-
-
-
-
