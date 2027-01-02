@@ -1,7 +1,7 @@
 ---
 tags:
   - todo
-status: in-progress
+status: open
 opened: 2026-12-30
 ---
 
