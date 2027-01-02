@@ -17,4 +17,3 @@ ${todoGroupedList("open")}
 ## Done
 
 ${todoGroupedList("done")}
-
