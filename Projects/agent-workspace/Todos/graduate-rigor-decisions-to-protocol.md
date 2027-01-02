@@ -17,6 +17,7 @@ Decide (maintainer's call, at execution):
 - Canonical home for the rigor rule text: recommended [[Protocol]] page, alongside the Recording section, with each slice page keeping the decision rationale and pointing at the canonical text.
 - Alternative: repo record. ADR-0023 says the space is not a record system and durable decisions graduate into the repo, but these rules are space-wide across projects, which argues against a single repo record.
 
-Depends on [[Projects/agent-workspace/Todos/finalize-coordination-protocol]]: execution lands with the Protocol rewrite, so the canonical text is not written into trial Protocol text ahead of it.
+Maintainer direction (2027-01-01): future decision slices promote canonical text to a permanent home at signoff instead of only recording it on the todo (now in Protocol#Recording). This todo therefore covers only the already-settled decisions (identifiers, frontmatter, naming); its execution can land with the Protocol rewrite under [[Projects/agent-workspace/Todos/finalize-coordination-protocol]] or ahead of it at maintainer discretion.
 
 Completion: canonical text present in the chosen home, each settled slice page points at it, and this page records where it landed.
+

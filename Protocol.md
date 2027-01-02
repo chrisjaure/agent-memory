@@ -54,7 +54,7 @@ What a page must contain to steer later agents who were not in the session that 
 
 ### Completion
 
-- Decision-bearing tasks (conventions, protocols, schemas, scope) close only with maintainer signoff. Other tasks close with the project's full completion record: whatever fields that project requires (dates, discharging change), recorded on the retained page.
+- Decision-bearing tasks (conventions, protocols, schemas, scope) close only with maintainer signoff. At signoff, the canonical decision text is promoted to its permanent home (the Protocol page for space conventions); the task page retains the rationale and points at it, rather than remaining the only home. Other tasks close with the project's full completion record: whatever fields that project requires (dates, discharging change), recorded on the retained page.
 - Completed pages are kept as the record, never deleted. Retirement of scratch or probe pages follows the project's lifecycle rules; when unsettled, propose first.
 
 ### Decisions and corrections
@@ -68,7 +68,9 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 
 - 2027-01-01: recording sections added here (split from the global skill draft; surface mechanics live in the `memory-use` skill).
 - 2027-01-01: review trigger (a) fired (first two decision slices signed off and recorded under this protocol: task identifiers, frontmatter contract); no amendment needed, no misfires observed.
+- 2027-01-01: maintainer direction: future decision slices promote canonical text to a permanent home at signoff, not only record it on the todo page (naming slice was the motivating case).
 
 ## Scope
 
 Experiment only, for this repo. Short-lived scratch lives in chat; anything another agent or the human needs later belongs here.
+
