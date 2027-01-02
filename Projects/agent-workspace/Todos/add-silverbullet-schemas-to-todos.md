@@ -1,7 +1,7 @@
 ---
 tags:
   - todo
-status: open
+status: in-progress
 opened: 2027-01-02
 ---
 
@@ -14,6 +14,7 @@ Encode the todo frontmatter contract from [[Protocol]] (Page frontmatter) as exe
 - The contract is already decided and canonical in [[Protocol]]: `tags: [todo]`, `status: open | in-progress | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested); no `title`, no `id`.
 - [[Projects/agent-workspace/Todos/define-frontmatter-contract-per-page-type]] recorded this encoding as its conditional follow-on slice: "encoding this contract as executable tag schemas (a conditional follow-on slice, created only if the decision goes that way)".
 - [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]] verified live that `tag.define` schemas can enforce field types, enums, and required fields, with lint surfacing violations; it also recorded that no custom schemas existed in this space yet at that time.
+- Checked live 2027-01-02: `index.tagSchema` returns nil for `todo`, `research`, and `decision`. All 28 `todo` pages (including this one) currently conform on checked fields: `status` only `open`/`in-progress`/`done`, `opened` present on all, `resolved` present exactly on `done` pages, `parent` only as quoted wikilinks, no `title`/`id` anywhere. `Library/Config` exists with an empty user `space-lua` block (`-- boot: true`), the canonical home for `tag.define`.
 
 ## Proposal
 
