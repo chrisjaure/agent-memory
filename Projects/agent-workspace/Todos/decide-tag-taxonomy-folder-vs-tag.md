@@ -40,6 +40,3 @@ Adaptation happens by amending the [[Protocol]] Page tags section in place. Clos
 ## Resolution
 
 Closed 2027-01-01. Canonical rules live in the Page tags section of [[Protocol]]; object tags stripped at promotion the same day; taxonomy kept in practice by maintainer direction.
-
-
-
