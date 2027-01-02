@@ -42,7 +42,7 @@ What a page must contain to steer later agents who were not in the session that 
 
 ### Proposals
 
-- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading whose first line is the inline attribute `[status: proposal]`. Section status is marked only in that inline attribute form (`[status: proposal]` for unapproved proposals, `[status: provisional]` for adopted-for-trial sections); never by a prose status line.
+- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading carrying the inline attribute `[status: proposal]` in the heading line. Section status is marked only by an inline attribute in the heading line (`[status: proposal]` for unapproved proposals, `[status: provisional]` for adopted-for-trial sections); never by a prose status line.
 - Proposal state is section-local. Never invent frontmatter statuses for it, and never let proposed text into Evidence sections.
 - On signoff, replace the Proposal with the decision. On rejection, remove it in the same edit. No stale proposals left standing.
 - Unsure if something is scope creep? It goes in a Proposal.
@@ -81,7 +81,3 @@ Adopted 2027-01-01 for trial in practice: amend this section in place when obser
 ## Scope
 
 Experiment only, for this repo. Short-lived scratch lives in chat; anything another agent or the human needs later belongs here.
-
-
-
-

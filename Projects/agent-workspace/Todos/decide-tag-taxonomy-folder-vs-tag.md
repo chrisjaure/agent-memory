@@ -28,13 +28,12 @@ Live query consumers, scanned from page code (`pages("...")` occurrences outside
 
 Guidance considered: Zef Hemel, [Incremental Formalization in Note Taking](https://no.silverbullet.md/incremental-formalization) (SilverBullet author; philosophy essay aimed at personal notes, so directional rather than evidence about agent coordination). Core points adopted here: start free-form and codify patterns only as they emerge (desire paths); SilverBullet originally had no file tree, but current 3.0.x ships Space Tree navigation (this space runs 3.0.1), and its Finding Content guide frames a folder as a page's one location and tags as multiple categories; formalize in levels (tag, then frontmatter fields when queries need an attribute, then tag schemas last). Our surface differs from personal notes in that views are load-bearing for multi-agent coordination, which justifies formalizing exactly where views already consume structure, and no further.
 
-## Decision
-
-[status: provisional]
+## Decision [status: provisional]
 
 Maintainer signoff 2027-01-01 to try the taxonomy in practice and adapt it.
 
 Canonical text promoted to the Page tags section of [[Protocol]], marked provisional there with its amendment rule and review triggers. Object tags stripped at promotion (`protocol`, `todo-index`, `research-index`, `board` on five pages); verified by re-query: `todo`, `agent`, `research`, and `decision` counts unchanged and still queried by their views.
 
 This page stays open as the trial tracker while the rules are tried in practice. Adaptation happens by amending the [[Protocol]] Page tags section in place; close this slice when the trial is reviewed (first new tag created under the rules, a tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite).
+
 
