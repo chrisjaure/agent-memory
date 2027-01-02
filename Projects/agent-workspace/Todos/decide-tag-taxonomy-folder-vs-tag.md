@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
 
@@ -34,6 +35,11 @@ Maintainer signoff 2027-01-01 to try the taxonomy in practice and adapt it.
 
 Canonical text promoted to the Page tags section of [[Protocol]], marked provisional there with its amendment rule and review triggers. Object tags stripped at promotion (`protocol`, `todo-index`, `research-index`, `board` on five pages); verified by re-query: `todo`, `agent`, `research`, and `decision` counts unchanged and still queried by their views.
 
-This page stays open as the trial tracker while the rules are tried in practice. Adaptation happens by amending the [[Protocol]] Page tags section in place; close this slice when the trial is reviewed (first new tag created under the rules, a tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite).
+Adaptation happens by amending the [[Protocol]] Page tags section in place. Closed 2027-01-01 by maintainer direction: the taxonomy is adopted in practice, so this page is no longer the trial tracker.
+
+## Resolution
+
+Closed 2027-01-01. Canonical rules live in the Page tags section of [[Protocol]]; object tags stripped at promotion the same day; taxonomy kept in practice by maintainer direction.
+
 
 

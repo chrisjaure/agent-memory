@@ -2,8 +2,9 @@
 tags:
   - todo
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 description: Move existing space pages under per-project root folders, add per-project and cross-project boards, and rewrite links; mechanics are copy, rewrite, delete, verify (no Lua rename exists).
 ---
 
@@ -29,5 +30,6 @@ description: Move existing space pages under per-project root folders, add per-p
 
 **Status: executed 2027-01-01 (maintainer-approved placement). 30 pages moved under `Projects/agent-workspace/` (26 todos + index, decision, research index + probe, new per-project `Board`); root `Board` stays cross-project, `index`/`Protocol` shared at root. Deviation: `Library/Todo Chart` and `Library/Todo Index` did NOT move: lint proves scripts only run under root `Library/`, so they stay shared executables (their per-project scoping belongs to the frontmatter/project-field decision). Verification: old paths return not-found, key pages lint-clean, per-project Board decision query scoped via `p.name:startsWith(...)`. Repo citations updated in `AGENTS.md`, `TODO.md`, surface README, and wikilink test fixtures. Remaining open above: project-name source for new projects, `Agents/` redesign (separate). The global recording skill ([[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]) can now name final paths.**
 
+## Resolution
 
-
+Executed 2027-01-01 under the maintainer-approved placement (see Status above): 30 pages moved under `Projects/agent-workspace/`, per-project `Board` added, root `Board` kept cross-project, `Library/Todo Chart` and `Library/Todo Index` kept at root `Library/` (scripts only run there). Old paths verified gone; repo citations updated in `AGENTS.md`, `TODO.md`, `surfaces/silverbullet/README.md`, and `tests/wikilink-urls.test.ts`. Deferred items tracked elsewhere: project-name source for new projects, `Agents/` redesign in [[Projects/agent-workspace/Todos/finalize-coordination-protocol]].
