@@ -3,7 +3,6 @@ tags:
   - todo
 status: open
 opened: 2027-01-01
-parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
 
 # Decide adopting the Threads pattern
@@ -23,3 +22,4 @@ Why it matters here:
 - Implementation notes from the thread: `resolveMentions` cannot yet resolve only the mentions inside a single comment in an ordinary document (lutzky, post 7), and mention-polling compensation there is a cron job on a cheap model ("ralph loop", post 6); our headless polling is already blocked by the codemode approval gate.
 
 Decide: adopt Threads here (implementation becomes a follow-on slice, with identity/grant changes decided then), defer until pane write-grants exist, or keep conversation in chat/agent pages and record why not.
+
