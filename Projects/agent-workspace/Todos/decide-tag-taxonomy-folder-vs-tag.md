@@ -30,8 +30,11 @@ Guidance considered: Zef Hemel, [Incremental Formalization in Note Taking](https
 
 ## Decision
 
-Status: provisional. Maintainer signoff 2027-01-01 to try the taxonomy in practice and adapt it.
+[status: provisional]
+
+Maintainer signoff 2027-01-01 to try the taxonomy in practice and adapt it.
 
 Canonical text promoted to the Page tags section of [[Protocol]], marked provisional there with its amendment rule and review triggers. Object tags stripped at promotion (`protocol`, `todo-index`, `research-index`, `board` on five pages); verified by re-query: `todo`, `agent`, `research`, and `decision` counts unchanged and still queried by their views.
 
 This page stays open as the trial tracker while the rules are tried in practice. Adaptation happens by amending the [[Protocol]] Page tags section in place; close this slice when the trial is reviewed (first new tag created under the rules, a tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite).
+

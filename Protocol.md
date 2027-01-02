@@ -42,7 +42,7 @@ What a page must contain to steer later agents who were not in the session that 
 
 ### Proposals
 
-- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading whose first line is `Status: proposal, awaiting maintainer signoff`.
+- Unapproved scope, endpoints, canonical homes, schemas, tool choices, and deliverable shapes go only under a `Proposal` heading whose first line is the inline attribute `[status: proposal]`. Section status is marked only in that inline attribute form (`[status: proposal]` for unapproved proposals, `[status: provisional]` for adopted-for-trial sections); never by a prose status line.
 - Proposal state is section-local. Never invent frontmatter statuses for it, and never let proposed text into Evidence sections.
 - On signoff, replace the Proposal with the decision. On rejection, remove it in the same edit. No stale proposals left standing.
 - Unsure if something is scope creep? It goes in a Proposal.
@@ -65,10 +65,13 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 - 2027-01-01: recording sections added here (split from the global skill draft; surface mechanics live in the `memory-use` skill).
 - 2027-01-01: review trigger (a) fired (first two decision slices signed off and recorded under this protocol: task identifiers, frontmatter contract); no amendment needed, no misfires observed.
 - 2027-01-01: maintainer direction: future decision slices promote canonical text to a permanent home at signoff, not only record it on the todo page (naming slice was the motivating case).
+- 2027-01-01: section status marker formalized as an inline attribute (`[status: proposal]` / `[status: provisional]`) replacing prose status lines, for a consistent marker (maintainer preference).
 
 ## Page tags
 
-Provisional, adopted 2027-01-01 for trial in practice: amend this section in place when observed usage shows a rule wrong, costly, or missing. Rationale and trial tracking: [[Projects/agent-workspace/Todos/decide-tag-taxonomy-folder-vs-tag]]. Review triggers: the first new tag created under these rules, any tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite.
+[status: provisional]
+
+Adopted 2027-01-01 for trial in practice: amend this section in place when observed usage shows a rule wrong, costly, or missing. Rationale and trial tracking: [[Projects/agent-workspace/Todos/decide-tag-taxonomy-folder-vs-tag]]. Review triggers: the first new tag created under these rules, any tag/folder mismatch surfacing in a view, or the Protocol finalize rewrite.
 
 - Folder and tag have different jobs; neither alone is the type system. The folder is the page's one location (Space Tree navigation, project ownership, path identity); the tag is machine classification for membership queries across folders and projects. For authored content pages the two must agree (a `todo`-tagged page lives under its project's `Todos/`); disagreement is a defect to repair, because views read tags and the tree reads location.
 - Tags emerge from use, then get formalized. A tag may be introduced when a real distinction is needed for an actual page; it earns permanence when a second instance or a query consumer appears. Pre-creating tags ahead of use is rejected. Creating tags is proposal-gated under Recording above.
@@ -80,6 +83,7 @@ Provisional, adopted 2027-01-01 for trial in practice: amend this section in pla
 ## Scope
 
 Experiment only, for this repo. Short-lived scratch lives in chat; anything another agent or the human needs later belongs here.
+
 
 
 
