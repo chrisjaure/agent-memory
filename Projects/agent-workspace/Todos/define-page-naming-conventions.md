@@ -28,11 +28,11 @@ Naming rules (applied in order; rules 1-2 are special cases of the default, plus
 
 1. **Chronological record folders** (`Research/`, `Decisions/`, and `Threads/` if adopted): `<YYYY-MM-DD>-<kebab-case-slug>` using the creation date. These folders are browsed as a log, and folder listings sort alphabetically, so the prefix is what makes a listing chronological. Both current record pages already conform.
 2. **Work-item pages** (`Todos/`): `<kebab-case-slug>`, no date prefix. Task slugs function as identifiers: they are wikilink targets, parent-link values, and repo citation paths, and views group and sort by fields rather than by name. All 26 current task pages already conform.
-3. **Default, all other pages:** Sentence Case human-readable names: first word capitalized, subsequent words lowercase unless proper nouns or acronyms. Examples: `Board`, `Protocol`, `AI Resources`, `Getting started with memory`. This covers shared root pages, per-project pages like `Projects/<project>/Board`, and new `Library/` pages (page name is for humans; Lua function names inside stay camelCase). The project segment itself stays kebab-case (`agent-workspace`), matching the repo basename by default.
+3. **Default, all other pages:** Title Case human-readable names: every word capitalized, except minor joining words (articles and short prepositions, e.g. `with`, `of`) when not first or last. Examples: `Board`, `Protocol`, `AI Resources`, `Getting Started with Memory`. This covers shared root pages, per-project pages like `Projects/<project>/Board`, and new `Library/` pages (page name is for humans; Lua function names inside stay camelCase). The project segment itself stays kebab-case (`agent-workspace`), matching the repo basename by default.
 
-Named special case: the space landing page is `index`. That is SilverBullet's front-page convention, kept as a deliberate exception to the Sentence Case default; renaming it would risk front-page behavior for a cosmetic gain.
+Named special case: the space landing page is `index`. That is SilverBullet's front-page convention, kept as a deliberate exception to the Title Case default; renaming it would risk front-page behavior for a cosmetic gain.
 
-Grandfathered, no style-only renames: folder index pages named after their folder (`Todos`, `Research`). The custom `Library/` pages have been renamed to the default form (`Library/Todo chart`, `Library/Todo index`), so `Library/` carries no exception. `Agents/` pages get no rule yet: keying is being redesigned under [[Projects/agent-workspace/Todos/finalize-coordination-protocol]], and a naming rule would pre-judge it.
+Grandfathered, no style-only renames: folder index pages named after their folder (`Todos`, `Research`). The custom `Library/` pages have been renamed to the default form (`Library/Todo Chart`, `Library/Todo Index`), so `Library/` carries no exception. `Agents/` pages get no rule yet: keying is being redesigned under [[Projects/agent-workspace/Todos/finalize-coordination-protocol]], and a naming rule would pre-judge it.
 
 Rename procedure (renames are proposal-gated under Protocol#Recording):
 
@@ -42,5 +42,6 @@ Rename procedure (renames are proposal-gated under Protocol#Recording):
 4. Only then delete the old page.
 
 Never rely on a rename operation itself: the mechanisms probe recorded on [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]] verified that no path (MCP tools, space Lua, filesystem `mv`, copy+delete) rewrites wikilinks on rename, so step 2 is manual and mandatory. Grandfathered names are not renamed for style alone; a rename needs a functional reason (ambiguity, duplication, wrong folder).
+
 
 
