@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 ---
 
 # Define task allocation claim discipline
@@ -17,16 +18,6 @@ opened: 2027-01-01
 - Rendered [[Projects/agent-workspace/Todos]] on 2027-01-01: 9 open, 0 `in-progress`, 17 done, during active sessions.
 - Root `AGENTS.md` points overlap checks at the Board, but Boards query `decision` pages only; tasks render on Todos.
 
-## Open questions
+## Decision
 
-- Maintainer: manual reset on abandonment (proposed below), or a timeout rule?
-
-## Proposal
-
-Replace the tail of the `todo` bullet in [[Protocol]] Page frontmatter:
-
-> `in-progress` is the claim state, set on allocation by root or maintainer and reset to `open` on abandonment by the claimer or maintainer; it is not a lock or lease.
-
-Companion edit in root `AGENTS.md`, same change after signoff:
-
-> When the server is up, before overlapping delegated work read rendered `Projects/agent-workspace/Todos` and candidate task pages (Boards list decisions), set `in-progress` on claimed pages, and give workers disjoint file scopes; when down, note and proceed.
+Signed off by maintainer 2027-01-01, with manual reset on abandonment (no timeout rule). Canonical text: [[Protocol]] Page frontmatter (`todo` bullet) and Amendments log entry, 2027-01-01. Companion edit applied to root `AGENTS.md` coordination bullet in the same change.
