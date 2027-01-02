@@ -35,6 +35,7 @@ Two ideas carry the design:
 | 3 | `d37fa6b` fix(skill): fail loud, tier0 lanes | Hardening after an independent advisor review of commit 2 | Small, surgical; the findings are listed below |
 | 4 | `960d1d2` feat(skill): dispatch skill | SKILL.md: the procedure a root agent follows to run all of it | The actual new product surface |
 | 5 | `756ab3f` merge main into branch | Housekeeping merge after `main` moved | Nothing semantic; CI re-ran green after it |
+| 6 | `1e838f5` feat(skill): pin classifier call | Decision model made concrete: codemode classify snippet in SKILL.md step 4, agent reasoning over the pack forbidden | Added on maintainer review direction (classifier chosen because its tokens cost far less than agent tokens) |
 
 ## File map, grouped by job
 
@@ -57,6 +58,7 @@ Two ideas carry the design:
 4. **Gates before model.** The skill inventories automated gates and secret-scans added lines *before* any packed diff reaches a model; a red gate or exposed secret BLOCKs dispatch. Missing gates do not block; they are recorded as unverified coverage.
 5. **Merge-base pinning.** The caller computes the merge-base explicitly, so a branch behind its base never diffs endpoint-to-endpoint (reverse-noise bug class in the experiment's CLI range mode).
 6. **Human force-tier beats everything**, and is sourced only from the invocation text.
+7. **The decision model is the classifier, never the agent** (commit 6). The codemode snippet reads the pack inside the sandbox and returns only the verdict JSON, so the packed diff never enters the deciding agent's context. Classifier failure merges floor-only and records the model as unavailable; a contract test (`skill-contract.test.ts`) guards both the pin and the prohibition.
 
 ## What the advisor review changed (commit 3)
 
@@ -80,7 +82,7 @@ Its remaining items (large-diff buffer limits, pack budget edge cases) were judg
 |---|---|---|
 | Checks pass | `mise run check` green locally; CI `check` SUCCESS on the PR | CI used `check:full`; local runs are affected-incremental |
 | Salvaged code still works | 30/30 tests pass; diff against experiment is relocation-only (comments + repo-root path) | Tests prove behavior, not tier accuracy |
-| Skill procedure works end to end | Two fresh-session smokes: (1) prose-only commit triaged to tier0 skip, no dispatch; (2) same commit with `force tier1_standard` dispatched reviewer with attached diff + focus list and returned a verdict | **Smoke, not calibration.** No accuracy claim is made anywhere in the PR |
+| Skill procedure works end to end | Two fresh-session smokes: (1) prose-only commit triaged to tier0 skip, no dispatch; (2) same commit with `force tier1_standard` dispatched reviewer with attached diff + focus list and returned a verdict. Plus the step-4 snippet run verbatim: jev-1.16 returned tier1 at 0.61 confidence, both lanes true, merge source `model` | **Smoke, not calibration.** Note: smoke (1) used an agent-reasoning fallback that maintainer review has since forbidden; the pinned snippet supersedes it. No accuracy claim is made anywhere in the PR |
 | Skill is well-formed | `check_skill.py`: PASS (413-char description, 100-line body) | WARN: individual test files are not named in SKILL.md (the `tests/` directory is) |
 
 ## Suggested 15-minute review path
