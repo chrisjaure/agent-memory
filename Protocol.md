@@ -1,7 +1,7 @@
 
 # Coordination protocol
 
-This space has two jobs: agents coordinate and persist state here, and humans read a rendered board here instead of raw session output.
+This space holds task and decision state for the projects under `Projects/<project>/`, and humans read rendered boards here instead of raw session output.
 
 ## Human surface
 
@@ -9,7 +9,7 @@ This space has two jobs: agents coordinate and persist state here, and humans re
 
 ## Status-bearing things live here
 
-Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers [[Projects/agent-workspace/Todos]] (one tagged page per task under `Projects/<project>/Todos/`, `status` field, UUID in `id` never reused; when done, set `status: done` and add a `resolved` date, and keep the page). Record durable decisions as their own page under `Projects/<project>/Decisions/`, tagged `decision`, with a `status` field. Durable content behind a status (a decision, research findings) still graduates to the repo record as described below.
+Anything whose main content is a status belongs in this space, not in git: flipping status is a page edit, not a commit. That covers [[Projects/agent-workspace/Todos]] (one tagged page per task under `Projects/<project>/Todos/`, `status` field; the page path is the identity and there is no `id` field (see Identifiers below); when done, set `status: done` and add a `resolved` date, and keep the page). Record durable decisions as their own page under `Projects/<project>/Decisions/`, tagged `decision`, with a `status` field. Durable decisions graduate: a Decisions page is a working note, and at signoff its canonical text moves to a repo record (an ADR when CONTRIBUTING.md's ADR test fires, otherwise the relevant living doc), leaving the space page as a short accepted pointer to that record. Space-convention rules are the exception: their canonical home is this page (Recording and Page tags above). Research findings likewise graduate to repo records. This surface holds working state, not the permanent record (ADR-0023).
 
 ## Recording
 
@@ -51,6 +51,7 @@ Amend this section in place when observed usage shows a rule wrong, costly, or m
 - 2027-01-01: marker field renamed to `[sectionStatus: proposal]` / `[sectionStatus: provisional]`: an inline attribute named `status` merges into the page index and overrode a todo page's frontmatter `status: done` (measured live; the page re-queried as `provisional`).
 - 2027-01-01: `[sectionStatus: proposal]` dropped as redundant: a `Proposal` heading already marks its text unapproved (maintainer direction); the attribute remains only for provisional sections.
 - 2027-01-01: marker renamed to `[decision: provisional]` and restricted to permanent documentation (maintainer direction); task logs and research pages do not carry it, their `Proposal`/`Decision` headings mark status themselves.
+- 2027-01-01: Protocol finalized by maintainer signoff: Decisions graduation rule stated, Scope rewritten as the shared multi-project space, stale UUID sentence replaced, and Identifiers / Page frontmatter / Page naming canonical sections added (graduate-rigor-decisions discharged).
 - 2027-01-01: agent status page system removed by maintainer direction (never signed off); nothing replaces it. Agent pages deleted, Board/index agent sections removed, `agent` type tag retired.
 
 ## Page tags [decision: provisional]
@@ -64,9 +65,37 @@ Adopted 2027-01-01 for trial in practice: amend this section in place when obser
 - State lives in status fields, not ad hoc tags. Multiple tags on one page only when each tag independently passes the emergence rule for that page.
 - Formalize in levels: tag first, frontmatter fields only when a query demonstrably needs to filter, group, or sort by an attribute, tag schemas last only on observed invalid values or a concrete validation payoff.
 
+## Identifiers
+
+- The page path is the identifier. Task pages carry no `id` field.
+- In-space references are wikilinks using the full page path.
+- Repo references link to the page's blob URL in the space's git repo (`agent-memory`), with the page slug as link text; bare URLs where Markdown links are inert (comments, scripts). A rename breaks these plain citations silently, so renames are proposal-gated and need a repo-wide search first (see Page naming).
+
+## Page frontmatter
+
+Per-type contracts. Status enums are normative here, not illustrative.
+
+- **todo**: `tags: [todo]`, `status: open | in-progress | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested). No `title`, no `id`. `in-progress` is the claim state.
+- **research**: `tags: [research]`, `status: active | done`, `started` (date), `task` (quoted wikilink to its todo).
+- **decision**: `tags: [decision]`, `status` field; `accepted` once the page is a graduated pointer (see Status-bearing things above).
+- Dates `opened`/`started` are semantic and survive clone checkout; built-in timestamps reset on checkout and do not replace them.
+- Link policy: in-space references are wikilinks, quoted in frontmatter; repo paths outside the space follow Identifiers above.
+- Other page types have no contract until their own decision defines one. Do not invent fields by analogy.
+
+## Page naming
+
+Applied in order; the first two are special cases of the default:
+
+1. Chronological record folders (`Research/`, `Decisions/`): `<YYYY-MM-DD>-<kebab-case-slug>`.
+2. Work-item pages (`Todos/`): `<kebab-case-slug>`, no date prefix.
+3. Default, all other pages: Title Case (every word capitalized except minor joining words not first or last). The project segment stays kebab-case. The landing page `index` is a named special case.
+
+Grandfathered names (folder index pages like `Todos`) are not renamed for style alone. Renames are proposal-gated: search space and repo for old-name references, write at the new name, rewrite every inbound reference manually, verify zero old references, then delete the old page. No mechanism rewrites wikilinks on rename, so the manual rewrite is mandatory.
+
 ## Scope
 
-Experiment only, for this repo. Short-lived scratch lives in chat; anything another agent or the human needs later belongs here.
+Shared coordination space for every project under `Projects/<project>/`. Short-lived exchange lives in chat; anything needed later belongs here: task status, working decision notes, and research in progress. Permanent records graduate to repos (see Status-bearing things above).
+
 
 
 

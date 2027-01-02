@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: in-progress
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 ---
 
 # Finalize coordination-space Protocol
@@ -26,12 +27,15 @@ Until this closes, treat Protocol as guidance under revision, not settled contra
 - Pane-facing usage bullet vs later split: the Recording section already states surface mechanics live in the memory-use skill, not Protocol. The bullet above (basic tool usage belongs here once finalized) predates that split.
 - Settled rigor text still only on done slice pages: identifiers, frontmatter contract, naming (tag taxonomy already landed as Protocol Page tags). Tracked by [[Projects/agent-workspace/Todos/graduate-rigor-decisions-to-protocol]].
 
-## Proposal
 
-Presenter: root session, 2027-01-01. Awaiting maintainer signoff on the two decisions; the rewrite mechanics follow from them.
+## Decision
 
-1. **Decisions pages are working notes that must graduate.** A Projects/<project>/Decisions/ page holds a decision while it is being made; at signoff the canonical text graduates to a repo record (an ADR when the repo ADR test in CONTRIBUTING.md fires, otherwise the relevant living doc) and the space page becomes a short pointer (status: accepted, link to the repo record, one-line outcome), retained and still Board-queryable. Space-convention rules are the exception already established: their canonical home is [[Protocol]] (Recording, Page tags precedents). At execution, the isolated-instance page becomes such a pointer to ADR-0023.
-2. **Tool mechanics stay in the skill.** No usage section is added to [[Protocol]]; the Recording statement (mechanics live in the memory-use skill) stands, and the pane-facing bullet above is treated as superseded by that split. Maintainer may override.
-3. **Protocol rewrite as current truth:** replace the UUID sentence with page-path identity; rewrite Scope (shared multi-project space, adopted surface, chat for short-lived exchange vs here for anything needed later); replace the dangling graduation sentence with rule 1; fix the intro job sentence to task/decision state rather than agent coordination.
-4. **Graduate settled rigor text in the same rewrite:** add condensed canonical sections to [[Protocol]] for identifiers, the per-type frontmatter contract, and page naming, sourced from the settled slice decisions; each slice page gains a pointer to its Protocol section. Tag taxonomy needs nothing (already Page tags). This discharges [[Projects/agent-workspace/Todos/graduate-rigor-decisions-to-protocol]].
-5. **Closeout:** this page gets a Resolution naming the rewrite; [[Protocol]] loses its trial-era framing where the rewrite touches it. The deferred skill-to-Protocol pointer recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]] is already satisfied by the Recording section naming the skill, so nothing extra is owed there.
+Maintainer signoff 2027-01-01 (approved as proposed).
+
+- Decisions pages are working notes that must graduate to repo records at signoff; the space page becomes an accepted pointer. Space-convention rules are canonical in [[Protocol]].
+- Tool mechanics stay in the memory-use skill; no usage section added to Protocol.
+- ADR test at signoff: no new ADR (the rewrite aligns Protocol to ADR-0023/0024).
+
+## Resolution
+
+Resolved 2027-01-01. [[Protocol]] rewritten as current truth: UUID sentence replaced with page-path identity, Scope rewritten for the shared multi-project space, Decisions graduation rule stated, Identifiers / Page frontmatter / Page naming canonical sections added (discharging [[Projects/agent-workspace/Todos/graduate-rigor-decisions-to-protocol]]). The isolated-instance Decisions page is now a pointer to ADR-0023. Agent-page system removal (same day, maintainer direction) closed the keying question.

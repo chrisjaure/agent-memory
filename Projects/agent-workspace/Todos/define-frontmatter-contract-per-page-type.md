@@ -31,6 +31,8 @@ Recorded 2027-01-01.
 - Mechanisms (verified live, [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]]): `tag.define` schemas can enforce field types, enums, required fields, and lint surfaces violations; no custom schemas exist in this space yet.
 
 ## Decision: per-type frontmatter contract, no `title`
+Canonical text: [[Protocol]] (Page frontmatter section).
+
 
 Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until observed usage; maintainer decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]). Adoption executed 2027-01-01: space `title` strip, view updates, and `in-progress` claim state done; repo side in [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67).
 
@@ -45,6 +47,7 @@ Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until
 ## Resolution
 
 Resolved 2027-01-01. Discharging change: [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67) merged (agent-workspace), carrying the repo citation replacements for the `title` removal. Space-side adoption executed the same day: `title` stripped from all todo pages, Todos/Todo Chart views switched to name-derived labels, `in-progress` claim state added to the Todos views.
+
 
 
 

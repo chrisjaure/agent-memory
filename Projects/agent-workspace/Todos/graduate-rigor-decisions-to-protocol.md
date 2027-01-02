@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
 
@@ -21,3 +22,6 @@ Maintainer direction (2027-01-01): future decision slices promote canonical text
 
 Completion: canonical text present in the chosen home, each settled slice page points at it, and this page records where it landed.
 
+## Resolution
+
+Resolved 2027-01-01. Canonical text landed in [[Protocol]] sections Identifiers, Page frontmatter, and Page naming during the Protocol finalize rewrite; each settled slice page now points at its section. Tag taxonomy was already canonical as Protocol Page tags.

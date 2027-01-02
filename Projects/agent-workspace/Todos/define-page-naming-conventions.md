@@ -21,6 +21,8 @@ Decide:
 Out of scope: renaming existing pages (execution follows the decision as its own slice if wanted).
 
 ## Decision
+Canonical text: [[Protocol]] (Page naming section).
+
 
 Maintainer signoff 2027-01-01. ADR test run at signoff: no ADR, deferred until observed usage (per the decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]).
 
@@ -47,4 +49,5 @@ Never rely on a rename operation itself: the mechanisms probe recorded on [[Proj
 ## Resolution
 
 Resolved 2027-01-01. Discharging change: this decision recorded on the page, plus the custom `Library/` pages renamed to the Title Case default form (`Library/Todo Chart`, `Library/Todo Index`) with inbound references rewritten and rendering verified. No other renames follow from this decision; existing conforming and grandfathered names stay. Permanent canonical home tracked by [[Projects/agent-workspace/Todos/graduate-rigor-decisions-to-protocol]]; until then this page is the only home.
+
 

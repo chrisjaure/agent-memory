@@ -32,6 +32,8 @@ Recorded 2027-01-01.
 - Uniqueness without UUIDs: the full page path `Projects/<project>/Todos/<slug>` is unique across projects in the shared space; the slug alone is not.
 
 ## Decision: drop `id`; page path is the identifier
+Canonical text: [[Protocol]] (Identifiers section).
+
 
 Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until observed usage; maintainer decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]). Adoption executed 2027-01-01: space `id` strip done; repo citations in [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67).
 
@@ -46,5 +48,6 @@ Signed off by maintainer 2027-01-01. ADR test at signoff: no ADR (deferred until
 ## Resolution
 
 Resolved 2027-01-01. Discharging change: [PR #67](https://github.com/chrisjaure/agent-workspace/pull/67) merged (agent-workspace), carrying the repo citation replacements. Space-side adoption executed the same day: `id` stripped from all task pages, in-space UUID references converted to wikilinks, research `todo:` reference converted to a `task:` wikilink.
+
 
 
