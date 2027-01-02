@@ -1,8 +1,9 @@
 ---
 tags:
   - research
-status: active
+status: done
 started: 2026-12-31
+resolved: 2027-01-01
 task: "[[Projects/agent-workspace/Todos/adopt-knowledge-surface]]"
 ---
 
@@ -27,9 +28,7 @@ Question: can a repo-local, isolated SilverBullet instance serve as (a) the surf
 - Headless blocker: `pi -p` cannot approve codemode calls (permission gate), so headless agents cannot use this surface today.
 - Lifecycle is manual; no autostart. Persistence is local-disk only (`space/` gitignored, revisions disabled).
 
-## Open questions
+## Resolution
 
-- Does encoding bootstrap in one script overturn the 2026-12-26 bundling rejection, or only for this maintainer's machine?
-- Should research drafts live here and graduate to `docs/research/` (indexed, archived on resolution) as the record? Working hypothesis.
-- Headless/subagent access: permission allowlist, direct exposure, or plain Markdown for that mode?
+Resolved 2027-01-01 with [[Projects/agent-workspace/Todos/adopt-knowledge-surface]] (maintainer signoff). Answer: yes, for this workspace. Scripted bootstrap in `surfaces/silverbullet/silverbullet.sh` overturned the 2026-12-26 bundling rejection; adoption is recorded in ADR-0023/0024 (PR #66), and the live Boards/Todos chart presented agent-recorded workspace knowledge to the maintainer in rendered form. The remaining probe questions are accepted limitations in ADR-0023 consequences, not open adoption blockers: manual lifecycle, fresh-instance seeding (stub pages until populated from the `agent-memory` clone), and the headless codemode approval gate. Research drafts graduate to `docs/research/` as the durable record, per the space Protocol.
 
