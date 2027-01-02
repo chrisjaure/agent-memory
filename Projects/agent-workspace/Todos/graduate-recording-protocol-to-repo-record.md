@@ -2,7 +2,7 @@
 tags:
   - todo
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
-status: open
+status: in-progress
 opened: 2027-01-01
 description: Recording protocol text now lives in the Protocol Recording section and surface mechanics in the memory-use skill; ADR review deferred until observed usage, re-run the ADR test then.
 ---
@@ -36,3 +36,17 @@ Reply with picks (or accept the recommendations) and graduation proceeds.
 
 **Status: executed 2027-01-01, then split per maintainer refinement. Protocol content (record shape, proposals, completion, corrections) now lives in the [[Protocol]] page Recording section, with its amendment log there. Surface mechanics live in the global skill `pi/skills/memory-use/SKILL.md` (renamed from the recording-coordination-pages draft; Bindings names the shared-space `Projects/<project>/` rule). ADR deferred until observed usage exists (maintainer decision recorded above). This page stays open tracking only the deferred ADR review.**
 
+## Evidence (observed usage since adoption)
+
+- Protocol#Recording amendment log shows 8 entries on 2027-01-01 alone: the split from the skill draft, review trigger (a) firing with no amendment needed, the signoff-promotion rule, and three marker renames driven by a measured index collision (`status` inline attribute overriding frontmatter).
+- Slices recorded under the protocol: task identifiers, frontmatter contract, page naming, tag taxonomy, space migration, Protocol finalize. Two misfires of the wider regime are also on record: the unapproved agent status system built on trial text (removed by maintainer direction, 2027-01-01) and the lifecycle proposal built on it (withdrawn, page deleted).
+- The deferred condition ("until observed usage") is therefore met in form: the protocol has been used, amended from use, and its review trigger fired. Usage is all same-day, so depth is thin even though breadth is real.
+
+## Proposal
+
+Run the repo ADR test now (CONTRIBUTING.md: trade-offs a future change could re-litigate, or constraints future work must respect; ADR drafted only at merge intent, never while the decision is still churning).
+
+- **Option A, draft an ADR now.** A decision-level ADR (provisional adaptation regime, split homes, promotion-at-signoff rule) citing ADR-0023. Cost: freezes text that was amended 8 times on its first day; the marker churn alone shows parts still unsettled.
+- **Option B, no ADR (recommended).** Record the ADR-test outcome on this page at close: the binding part (space holds working state, durable records graduate to repos) already lives in ADR-0023; the operational protocol stays living text in [[Protocol]]#Recording plus the memory-use skill, amendable in place. Reversal trigger: re-run the ADR test if the space gains a second project, the protocol text moves into a tracked repo file, or the surface is replaced.
+
+On signoff: close this page with the outcome in Resolution, then close the parent [[Projects/agent-workspace/Todos/memory-rigor]] (threads task already promoted to top-level).
