@@ -2,9 +2,10 @@
 tags:
   - todo
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
-status: in-progress
+status: done
 opened: 2027-01-01
-description: Recording protocol text now lives in the Protocol Recording section and surface mechanics in the memory-use skill; ADR review deferred until observed usage, re-run the ADR test then.
+resolved: 2027-01-01
+description: Recording protocol text now lives in the Protocol Recording section and surface mechanics in the memory-use skill; Closed 2027-01-01, ADR test run with no ADR (binding part in ADR-0023); re-run triggers in Resolution.
 ---
 
 # Graduate recording protocol to repo record
@@ -42,11 +43,12 @@ Reply with picks (or accept the recommendations) and graduation proceeds.
 - Slices recorded under the protocol: task identifiers, frontmatter contract, page naming, tag taxonomy, space migration, Protocol finalize. Two misfires of the wider regime are also on record: the unapproved agent status system built on trial text (removed by maintainer direction, 2027-01-01) and the lifecycle proposal built on it (withdrawn, page deleted).
 - The deferred condition ("until observed usage") is therefore met in form: the protocol has been used, amended from use, and its review trigger fired. Usage is all same-day, so depth is thin even though breadth is real.
 
-## Proposal
 
-Run the repo ADR test now (CONTRIBUTING.md: trade-offs a future change could re-litigate, or constraints future work must respect; ADR drafted only at merge intent, never while the decision is still churning).
+## Decision
 
-- **Option A, draft an ADR now.** A decision-level ADR (provisional adaptation regime, split homes, promotion-at-signoff rule) citing ADR-0023. Cost: freezes text that was amended 8 times on its first day; the marker churn alone shows parts still unsettled.
-- **Option B, no ADR (recommended).** Record the ADR-test outcome on this page at close: the binding part (space holds working state, durable records graduate to repos) already lives in ADR-0023; the operational protocol stays living text in [[Protocol]]#Recording plus the memory-use skill, amendable in place. Reversal trigger: re-run the ADR test if the space gains a second project, the protocol text moves into a tracked repo file, or the surface is replaced.
+Maintainer signoff 2027-01-01: Option B, no ADR.
 
-On signoff: close this page with the outcome in Resolution, then close the parent [[Projects/agent-workspace/Todos/memory-rigor]] (threads task already promoted to top-level).
+## Resolution
+
+Resolved 2027-01-01. No ADR: the binding part (space holds working state, durable records graduate to repos) already lives in ADR-0023, and the operational protocol stays living text in [[Protocol]]#Recording plus the memory-use skill, amendable in place. Re-run the ADR test if the space gains a second project, the protocol text moves into a tracked repo file, or the surface is replaced.
+

@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 ---
 
 # Define memory-space rigor: IDs, tags, and frontmatter
@@ -41,5 +42,6 @@ Created only if their predecessor decision goes that way; not tasks yet:
 - [[Projects/agent-workspace/Todos/migrate-space-pages-under-project-root-folders]]: activated 2027-01-01 (maintainer decision: move everything under project root folders while cheap).
 - [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]: activated by maintainer direction 2027-01-01 (the provisional protocol has no consumer path until it graduates); created as a task rather than left conditional.
 
+## Resolution
 
-
+Resolved 2027-01-01. Slices discharged: recording protocol (canonical in [[Protocol]]#Recording, mechanics in the memory-use skill), task identifiers, frontmatter contract, page naming, tag taxonomy (text provisional in [[Protocol]] Page tags), space migration under project folders, graduate-rigor-decisions (canonical sections in [[Protocol]]), finalize-coordination-protocol, and graduate-recording-protocol (no ADR; outcome recorded on that page). The lifecycle slice was removed by maintainer direction. The Threads decision was promoted to a top-level task ([[Projects/agent-workspace/Todos/decide-adopting-threads-pattern]]) and remains open.
