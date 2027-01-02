@@ -88,7 +88,7 @@ Applied in order; the first two are special cases of the default:
 
 1. Chronological record folders (`Research/`, `Decisions/`): `<YYYY-MM-DD>-<kebab-case-slug>`.
 2. Work-item pages (`Todos/`): `<kebab-case-slug>`, no date prefix.
-3. Default, all other pages: Title Case (every word capitalized except minor joining words not first or last). The project segment stays kebab-case. The landing page `index` is a named special case.
+3. Default, all other pages: Title Case (every word capitalized except minor joining words not first or last). The project segment stays kebab-case.
 
 Grandfathered names (folder index pages like `Todos`) are not renamed for style alone. Renames are proposal-gated: search space and repo for old-name references, write at the new name, rewrite every inbound reference manually, verify zero old references, then delete the old page. No mechanism rewrites wikilinks on rename, so the manual rewrite is mandatory.
 
