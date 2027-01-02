@@ -76,7 +76,7 @@ Adopted 2027-01-01 for trial in practice: amend this section in place when obser
 
 Per-type contracts. Status enums are normative here, not illustrative.
 
-- **todo**: `tags: [todo]`, `status: open | in-progress | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested). No `title`, no `id`. `in-progress` is the claim state, set on allocation by root or maintainer and reset to `open` on abandonment by the claimer or maintainer; it is not a lock or lease.
+- **todo**: `tags: [todo]`, `status: open | in-progress | done`, `opened` (date, required), `resolved` (date, required exactly when `status: done`), `parent` (quoted wikilink, when nested). `in-progress` is the claim state, set on allocation by root or maintainer and reset to `open` on abandonment by the claimer or maintainer; it is not a lock or lease.
 - **research**: `tags: [research]`, `status: active | done`, `started` (date), `task` (quoted wikilink to its todo).
 - **decision**: `tags: [decision]`, `status` field; `accepted` once the page is a graduated pointer (see Status-bearing things above).
 - Dates `opened`/`started` are semantic and survive clone checkout; built-in timestamps reset on checkout and do not replace them.

@@ -16,13 +16,13 @@ Encode the todo frontmatter contract from [[Protocol]] (Page frontmatter) as exe
 - [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]] verified live that `tag.define` schemas can enforce field types, enums, and required fields, with lint surfacing violations; it also recorded that no custom schemas existed in this space yet at that time.
 - Checked live 2027-01-02: `index.tagSchema` returns nil for `todo`, `research`, and `decision`. All 28 `todo` pages (including this one) currently conform on checked fields: `status` only `open`/`in-progress`/`done`, `opened` present on all, `resolved` present exactly on `done` pages, `parent` only as quoted wikilinks, no `title`/`id` anywhere. `Library/Config` exists with an empty user `space-lua` block (`-- boot: true`), the canonical home for `tag.define`.
 
-## Proposal
+## Implementation (pending maintainer signoff)
 
-- Define a `todo` tag schema covering the fields above, in the canonical schema location identified by the research above, and bring existing todo pages into conformance in the same change.
+- Defined in the user `space-lua` block on [[Library/Config]] (`tag.define` for `todo`; the block reloads without errors): `status` enum (`open | in-progress | done`), `opened`/`resolved` dates, `parent` as a ref to a `todo` page, `status` and `opened` required, and a `validate` function enforcing `resolved` present exactly when `status` is `done`. Lint-only by design (no `mustValidate`): a non-conforming todo surfaces a lint warning instead of dropping out of index-backed views.
+- Maintainer direction 2027-01-02: the schema does not forbid `title`/`id`; that clause of the contract is deliberately not encoded.
+- Verification 2027-01-02: `index.tagSchema("todo")` returns the schema as written; `space.lint` is clean on all 28 `todo` pages (no remediation needed); a scratch probe page (deleted afterwards, absence verified) confirmed lint catches a bogus `status` and both `resolved` branches.
 
 ## Open questions
 
-- Scope: `todo` pages only (as titled), or `research`/`decision` contracts from [[Protocol]] in the same change? (Maintainer's call.)
-- Can the conditional rule (`resolved` required exactly when `status: done`) be expressed in a tag schema, or does it need a separate check? (Evidence needed from the live schema mechanism.)
-- Enforcement level: lint-only surfacing, or hard validation (`mustValidate`)? Decide before applying, since hard validation affects writes to non-conforming pages.
-- Which existing todo pages currently violate the contract, and how are they remediated (fix in place vs grandfathered)?
+- Scope beyond `todo`: encode the `research`/`decision` contracts from [[Protocol]] as follow-on schemas? (Maintainer's call; out of scope here.)
+- Signoff: maintainer confirms the todo-only, lint-only choices above to close this task (decision-bearing completion per [[Protocol]]).
