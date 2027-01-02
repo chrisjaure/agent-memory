@@ -1,8 +1,9 @@
 ---
 tags:
   - todo
-status: open
+status: done
 opened: 2027-01-01
+resolved: 2027-01-01
 parent: "[[Projects/agent-workspace/Todos/memory-rigor]]"
 ---
 
@@ -19,9 +20,9 @@ Decide:
 
 Out of scope: renaming existing pages (execution follows the decision as its own slice if wanted).
 
-## Proposal
+## Decision
 
-Status: proposal, awaiting maintainer signoff
+Maintainer signoff 2027-01-01. ADR test run at signoff: no ADR, deferred until observed usage (per the decision recorded on [[Projects/agent-workspace/Todos/graduate-recording-protocol-to-repo-record]]).
 
 
 Naming rules (applied in order; rules 1-2 are special cases of the default, plus one named special case):
@@ -43,5 +44,6 @@ Rename procedure (renames are proposal-gated under Protocol#Recording):
 
 Never rely on a rename operation itself: the mechanisms probe recorded on [[Projects/agent-workspace/Todos/research-silverbullet-mechanisms-for-rigor]] verified that no path (MCP tools, space Lua, filesystem `mv`, copy+delete) rewrites wikilinks on rename, so step 2 is manual and mandatory. Grandfathered names are not renamed for style alone; a rename needs a functional reason (ambiguity, duplication, wrong folder).
 
+## Resolution
 
-
+Resolved 2027-01-01. Discharging change: this decision recorded on the page, plus the custom `Library/` pages renamed to the Title Case default form (`Library/Todo Chart`, `Library/Todo Index`) with inbound references rewritten and rendering verified. No other renames follow from this decision; existing conforming and grandfathered names stay.
