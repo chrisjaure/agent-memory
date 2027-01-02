@@ -91,8 +91,6 @@ Applied in order; the first two are special cases of the default:
 2. Work-item pages (`Todos/`): `<kebab-case-slug>`, no date prefix.
 3. Default, all other pages: Title Case (every word capitalized except minor joining words not first or last). The project segment stays kebab-case.
 
-Grandfathered names (folder index pages like `Todos`) are not renamed for style alone. Renames are proposal-gated: search space and repo for old-name references, write at the new name, rewrite every inbound reference manually, verify zero old references, then delete the old page. No mechanism rewrites wikilinks on rename, so the manual rewrite is mandatory.
-
 ## Scope
 
 Shared coordination space for every project under `Projects/<project>/`. Short-lived exchange lives in chat; anything needed later belongs here: task status, working decision notes, and research in progress. Permanent records graduate to repos (see Status-bearing things above).
